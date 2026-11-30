@@ -36,5 +36,5 @@ window.addEventListener('hashchange',()=>{
   if(nombre){history.replaceState({pagina:nombre},'',paginas[nombre].ruta);irAPagina(nombre,{historial:false});}
 });
 const inicial=paginaDeURL(new URL(location.href))||'conoce';
-if(location.hash)history.replaceState({pagina:inicial},'',paginas[inicial].ruta);
+if(location.hash||location.pathname.replace(/\/$/,'')==='/caminos')history.replaceState({pagina:inicial},'',paginas[inicial].ruta);
 irAPagina(inicial,{historial:false,foco:false});

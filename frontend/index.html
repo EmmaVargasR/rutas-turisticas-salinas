@@ -18,7 +18,7 @@
 <body>
   <header class="header">
     <a class="brand" href="/" aria-label="Salinas, inicio"><span class="brand-icon" aria-hidden="true">S</span><span class="brand-wordmark">Salinas<span class="brand-caption">RUTAS Y TERRITORIO</span></span></a>
-    <nav aria-label="Secciones"><a href="/">Conoce Salinas</a><a href="/explorar-salinas">Explorar Salinas</a><a href="/lugares">Lugares</a><a href="/caminos">Caminos</a><a href="/esquema">Esquema</a><a href="/recorridos">Recorridos</a></nav>
+    <nav aria-label="Secciones"><a href="/">Conoce Salinas</a><a href="/explorar-salinas">Explorar Salinas</a><a href="/lugares">Lugares</a><a href="/esquema">Esquema</a><a href="/recorridos">Recorridos</a></nav>
   </header>
   <main>
     <section data-paginas="conoce" class="hero" aria-labelledby="titulo-portada">
@@ -44,7 +44,7 @@
       <p id="explorar-estado" class="help" role="status" aria-live="polite">El mapa se carga cuando lo abres.</p>
       <details class="explorar-notas"><summary>Sobre el mapa y las medidas</summary><p class="help">Busca un recorrido en el planificador para verlo y animarlo aquí. El mapa representa la Plaza central, Museo Yuyay, Confites y Minas de Sal; si tu ruta contiene otros lugares o tramos sin representación, te lo indicará. Las medidas, el relieve y algunos accesos son aproximados.</p></details>
     </section>
-    <p data-paginas="caminos" hidden id="mensaje" class="notice" role="status" aria-live="polite">Administra los lugares y caminos de tu mapa.</p>
+    <p data-paginas="" hidden id="mensaje" class="notice" role="status" aria-live="polite">Administra los lugares y caminos de tu mapa.</p>
     <section data-paginas="lugares" hidden id="lugares" aria-labelledby="titulo-lugares">
       <div class="section-heading"><div><h2 id="titulo-lugares">Lugares para descubrir</h2></div></div>
       <div class="admin-grid">
@@ -66,10 +66,26 @@
         </article>
       </div>
     </section>
-    <section data-paginas="caminos" hidden id="caminos" aria-labelledby="titulo-caminos">
-      <div class="section-heading"><div><p class="eyebrow">02 / CONEXIONES A PIE</p><h2 id="titulo-caminos">De un lugar a otro</h2></div><p>Distancias en metros · Tiempos en minutos</p></div>
+    <section data-paginas="esquema" hidden id="mapa-visual" aria-labelledby="diagrama-titulo">
+      <div class="section-heading"><div><h2 id="diagrama-titulo">Salinas, lugar a lugar</h2></div><span id="diagrama-conteo" class="badge">0 lugares · 0 caminos</span></div>
+      <p class="map-note">Esquema de conexiones: las posiciones y la longitud de las líneas no representan la geografía ni las distancias reales. Las medidas cargadas para Salinas son aproximadas y están pendientes de comprobación en el lugar.</p>
+      <div class="diagram-toolbar"><div class="map-legend"><span><i class="legend-line"></i> Camino habilitado</span><span><i class="legend-line closed"></i> No disponible</span><span><i class="legend-line route"></i> Ruta calculada</span></div><div class="zoom-controls"><button id="diagrama-alejar" type="button" class="secondary" aria-label="Alejar esquema">−</button><span id="diagrama-zoom" aria-live="polite">100 %</span><button id="diagrama-acercar" type="button" class="secondary" aria-label="Acercar esquema">+</button><button id="diagrama-restablecer" type="button" class="secondary">Restablecer vista</button></div></div>
+      <div class="diagram-layout"><div id="diagrama-lienzo" class="diagram-viewport" tabindex="0" role="region" aria-label="Área desplazable del esquema de conexiones"></div><aside id="diagrama-detalle" class="diagram-details" aria-live="polite"></aside></div>
+      <div class="diagram-footer"><p id="diagrama-ruta-estado" role="status">Calcula un recorrido para resaltarlo en el esquema.</p><a href="/recorridos">Ir al planificador →</a></div><p class="help">Las flechas indican el sentido del recorrido. Puedes desplazar el esquema hacia los lados, ampliar la vista y seleccionar lugares con el ratón o con Tab y Enter.</p>
+    </section>
+    <section data-paginas="recorridos" hidden id="planificador" class="planner" aria-labelledby="planner-title">
+      <div><h2 id="planner-title">Encuentra tu recorrido</h2><p>Elige dónde empezar y a dónde llegar. Compara el recorrido de menor distancia con el de menor tiempo a pie.</p><p id="alcance-rutas" class="help">Por ahora, puedes planificar caminatas entre el parque central, el Museo Salinas Yuyay, Confites y las minas de sal. La laguna y el Mirador El Gavilán están en el catálogo; sus rutas se incorporarán más adelante.</p></div>
+      <form id="ruta-form" aria-describedby="alcance-rutas">
+        <label for="origen">Punto de partida</label><select id="origen" name="origen" required><option value="">Selecciona un lugar</option></select>
+        <label for="destino">¿A dónde quieres ir?</label><select id="destino" name="destino" required><option value="">Selecciona un lugar</option></select>
+        <label for="criterio-ruta">¿Qué prefieres optimizar?</label><select id="criterio-ruta" name="criterio"><option value="distancia">Menor distancia</option><option value="tiempo">Menor tiempo</option></select>
+        <button class="primary" id="buscar-ruta" type="submit" disabled>Buscar recorrido</button>
+      </form>
+      <div id="resultado-ruta" class="route-output" role="status" aria-live="polite"><p>Registra al menos un lugar activo para consultar recorridos.</p></div>
+    </section>
+    <section data-paginas="" hidden id="caminos">
       <div class="admin-grid">
-        <article class="panel">
+        <article class="panel" hidden>
           <h3 id="camino-titulo">Conectar dos lugares</h3>
           <form id="camino-form">
             <label for="camino-id">ID del camino</label><input id="camino-id" name="id" type="number" min="1" max="2147483647" step="1" required>
@@ -83,32 +99,14 @@
             <div class="form-actions"><button class="primary" id="guardar-camino" type="submit">Registrar camino</button><button class="secondary" id="cancelar-camino" type="button">Nuevo / cancelar edición</button></div>
           </form>
         </article>
-        <article class="panel"><div class="panel-heading"><h3>Caminos registrados</h3><span id="contador-caminos" class="count">0</span></div><div id="lista-caminos" class="item-list" aria-live="polite"><p class="empty">Cargando caminos…</p></div></article>
       </div>
     </section>
-    <section data-paginas="esquema" hidden id="mapa-visual" aria-labelledby="diagrama-titulo">
-      <div class="section-heading"><div><p class="eyebrow">03 / EXPLORA LAS CONEXIONES</p><h2 id="diagrama-titulo">Salinas, lugar a lugar</h2></div><span id="diagrama-conteo" class="badge">0 lugares · 0 caminos</span></div>
-      <p class="map-note">Esquema de conexiones: las posiciones y la longitud de las líneas no representan la geografía ni las distancias reales. Las medidas cargadas para Salinas son aproximadas y están pendientes de comprobación en el lugar.</p>
-      <div class="diagram-toolbar"><div class="map-legend"><span><i class="legend-line"></i> Camino habilitado</span><span><i class="legend-line closed"></i> No disponible</span><span><i class="legend-line route"></i> Ruta calculada</span></div><div class="zoom-controls"><button id="diagrama-alejar" type="button" class="secondary" aria-label="Alejar esquema">−</button><span id="diagrama-zoom" aria-live="polite">100 %</span><button id="diagrama-acercar" type="button" class="secondary" aria-label="Acercar esquema">+</button><button id="diagrama-restablecer" type="button" class="secondary">Restablecer vista</button></div></div>
-      <div class="diagram-layout"><div id="diagrama-lienzo" class="diagram-viewport" tabindex="0" role="region" aria-label="Área desplazable del esquema de conexiones"></div><aside id="diagrama-detalle" class="diagram-details" aria-live="polite"></aside></div>
-      <div class="diagram-footer"><p id="diagrama-ruta-estado" role="status">Calcula un recorrido para resaltarlo en el esquema.</p><a href="/recorridos">Ir al planificador →</a></div><p class="help">Las flechas indican el sentido del recorrido. Puedes desplazar el esquema hacia los lados, ampliar la vista y seleccionar lugares con el ratón o con Tab y Enter.</p>
-    </section>
-    <section data-paginas="recorridos" hidden id="planificador" class="planner" aria-labelledby="planner-title">
-      <div><p class="eyebrow">04 / PLANIFICA TU RECORRIDO</p><h2 id="planner-title">Encuentra tu recorrido</h2><p>Elige dónde empezar y a dónde llegar. Compara el recorrido de menor distancia con el de menor tiempo a pie.</p><p class="help">Se consideran únicamente lugares activos y caminos habilitados, respetando sus sentidos. Los tiempos no incluyen la duración de las visitas.</p></div>
-      <form id="ruta-form">
-        <label for="origen">Punto de partida</label><select id="origen" name="origen" required><option value="">Selecciona un lugar</option></select>
-        <label for="destino">¿A dónde quieres ir?</label><select id="destino" name="destino" required><option value="">Selecciona un lugar</option></select>
-        <label for="criterio-ruta">¿Qué prefieres optimizar?</label><select id="criterio-ruta" name="criterio"><option value="distancia">Menor distancia</option><option value="tiempo">Menor tiempo</option></select>
-        <button class="primary" id="buscar-ruta" type="submit" disabled>Buscar recorrido</button>
-      </form>
-      <div id="resultado-ruta" class="route-output" role="status" aria-live="polite"><p>Registra al menos un lugar activo para consultar recorridos.</p></div>
-    </section>
-    <p data-paginas="recorridos" hidden id="ruta-unity-estado" class="help" role="status" aria-live="polite">Busca un recorrido para mostrarlo en el mapa interactivo.</p>
-    <aside data-paginas="caminos" hidden class="storage-panel" aria-labelledby="titulo-archivo">
+    <p data-paginas="" hidden id="ruta-unity-estado" class="help" role="status" aria-live="polite">Busca un recorrido para mostrarlo en el mapa interactivo.</p>
+    <aside data-paginas="" hidden class="storage-panel" aria-labelledby="titulo-archivo">
       <div><p class="eyebrow">TU MAPA, CONSERVADO</p><h3 id="titulo-archivo">Guardar y recuperar</h3><p id="estado-guardado" role="status">Comprobando el guardado del mapa…</p><p class="help">Cada cambio se guarda en esta computadora. Al volver a abrir el programa recuperarás los lugares y caminos.</p></div>
       <div class="form-actions"><button type="button" class="primary" id="guardar-mapa" disabled>Guardar mapa ahora</button><button type="button" class="secondary" id="cargar-mapa" disabled>Recargar archivo guardado</button></div>
     </aside>
-    <section data-paginas="caminos esquema recorridos" hidden class="connection"><div><p class="eyebrow">ESTADO DEL PROYECTO</p><p id="estado" role="status">Conectando con C++…</p></div><button type="button" id="reintentar" class="secondary">Actualizar catálogo</button></section>
+    <section data-paginas="" hidden class="connection"><div><p class="eyebrow">ESTADO DEL PROYECTO</p><p id="estado" role="status">Conectando con C++…</p></div><button type="button" id="reintentar" class="secondary">Actualizar catálogo</button></section>
   </main>
   <dialog id="confirmacion" aria-labelledby="eliminar-titulo"><h2 id="eliminar-titulo">Confirmar eliminación</h2><p id="eliminar-texto"></p><div class="form-actions"><button id="cancelar-eliminar" class="secondary" type="button" autofocus>Cancelar</button><button id="confirmar-eliminar" class="primary danger-fill" type="button">Sí, eliminar</button></div></dialog>
   <dialog id="foto-ampliada" class="photo-dialog" aria-labelledby="foto-titulo"><div class="photo-dialog-heading"><h2 id="foto-titulo">Fotografía de Salinas</h2><button type="button" class="secondary" id="cerrar-foto" aria-label="Cerrar fotografía" title="Cerrar fotografía" autofocus>×</button></div><img id="foto-imagen" alt=""></dialog>

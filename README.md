@@ -17,15 +17,11 @@ GitHub conserva el proyecto; esta versión se ejecuta con su servidor C++ local.
 
 ## Estado actual
 
-La web administra el grafo real de C++. Permite:
+La web para visitantes presenta cinco páginas: Conoce Salinas, Explorar Salinas, Lugares, Esquema y Recorridos. Permite consultar fotografías, buscar atractivos, calcular rutas por distancia o tiempo y visualizar el resultado en el esquema o en Unity. Caminos se conserva como enlace compatible hacia Recorridos, sin una página adicional ni tarjetas repetidas.
 
-- Consultar el catálogo de seis lugares, buscar por nombre/categoría/ID y ampliar sus fotografías.
-- Crear caminos unidireccionales o bidireccionales.
-- Editar distancia, tiempo y disponibilidad de un camino.
-- Eliminar caminos en todos sus sentidos.
-- Eliminar un lugar junto con sus conexiones entrantes y salientes.
-- Ver estados de lugares y caminos, contadores y errores de validación.
-- Calcular rutas por distancia o tiempo, con lugares en orden, detalle de tramos y ambos totales.
+El circuito a pie conecta parque, museo, Confites y minas. La laguna y el Mirador El Gavilán aparecen en el catálogo y quedan pendientes de conexiones futuras; el planificador lo indica. El servidor conserva su API de administración, aunque la interfaz de visitantes no muestra formularios para registrar, editar o eliminar datos.
+
+La guía de arranque, demostración y alcance está en [docs/ENTREGA.md](docs/ENTREGA.md).
 
 **Guardado automático:** cada alta, edición o eliminación se guarda en `data/mapa.txt`. Al iniciar se carga y valida ese archivo. El mapa conserva lugares, caminos, estados y medidas al cerrar el servidor. El esquema visual ya presenta los lugares, caminos y recorridos calculados.
 

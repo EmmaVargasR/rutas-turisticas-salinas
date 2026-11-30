@@ -175,23 +175,7 @@ function fotografiaLugar(lugar) {
 function dibujar() {
   actualizarBotonRuta();
 
-  $('#contador-caminos').textContent = String(mapa.caminos.length);
   dibujarLugares();
-  const lista = $('#lista-caminos');
-  lista.replaceChildren();
-  if (!mapa.caminos.length) lista.append(nodo('p', 'Todavía no hay caminos. Registra dos lugares para conectarlos.', 'empty'));
-  const nombre = id => mapa.lugares.find(l => l.id === id)?.nombre || `#${id}`;
-  for (const c of mapa.caminos) {
-    const tarjeta = nodo('article', undefined, 'item-card');
-    const titulo = nodo('div', undefined, 'panel-heading');
-    titulo.append(nodo('span', `Camino #${c.id} · ${c.bidireccional ? 'Ambos sentidos' : 'Un solo sentido'}`, 'item-meta'), nodo('span', c.habilitado ? 'Habilitado' : 'Cerrado', c.habilitado ? 'status-pill' : 'status-pill inactive'));
-    tarjeta.append(titulo, nodo('h4', `${nombre(c.origen)} ${c.bidireccional ? '↔' : '→'} ${nombre(c.destino)}`), nodo('p', `${c.distancia.toLocaleString('es-EC')} metros · ${c.tiempo.toLocaleString('es-EC')} minutos`));
-    if (c.nota) tarjeta.append(nodo('p', c.nota, 'help'));
-    const botones = nodo('div', undefined, 'item-actions');
-    botones.append(accion(`Editar camino #${c.id}`, () => editarCamino(c)), accion(`Eliminar camino #${c.id}`, () => pedirEliminacion('caminos', c.id), true));
-    tarjeta.append(botones);
-    lista.append(tarjeta);
-  }
   for (const nombre of ['origen', 'destino']) opciones(campo(caminoForm, nombre), mapa.lugares);
   for (const selector of ['#origen', '#destino']) opciones($(selector), mapa.lugares.filter(l => l.activo));
   if (!lugarForm.dataset.editando && !lugarForm.contains(document.activeElement)) campo(lugarForm, 'id').value = siguienteId(mapa.lugares);
