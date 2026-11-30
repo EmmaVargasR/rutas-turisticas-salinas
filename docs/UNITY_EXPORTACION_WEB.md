@@ -22,6 +22,10 @@ El archivo HTML debe servirse por HTTP; no basta con abrirlo mediante doble clic
 
 ## Configuración
 
+- `Assets/link.xml` conserva los componentes que `GameObject.CreatePrimitive` añade al generar el paisaje: MeshFilter, MeshRenderer, BoxCollider, SphereCollider, CapsuleCollider y MeshCollider. Sin estas referencias, la eliminación de código no utilizado podía retirar los tipos de colisión y producir errores al cargar en navegador, aunque las figuras se vieran. La vista continúa retirando los colliders después de crear las figuras porque la exploración utiliza selección por pantalla.
+
+Comprobación del 30 de noviembre de 2026: exportación `Succeeded` a las 22:06:01 UTC, sin errores ni avisos de compilación; archivos Web verificados y ZIP actualizado. En una pestaña nueva del navegador, Parque → Minas recibió el recorrido de C++, terminó en 550 m, 16 min aproximados y 100 %, y no se registraron errores de consola durante la carga ni al llegar. La descarga verificada fue de 6,78 MiB.
+
 - Plantilla propia **Salinas**, con canvas que ocupa la ventana, indicador de carga y mensaje de reintento.
 - Compresión Gzip y descompresión de respaldo, para poder probar archivos `.unityweb` sin configurar cabeceras de compresión en el servidor C++.
 - Memoria inicial de 128 MB y máximo de 512 MB, con crecimiento de memoria del proyecto.
