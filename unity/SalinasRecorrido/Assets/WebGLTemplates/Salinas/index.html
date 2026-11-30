@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Explorar Salinas de Guaranda</title>
+  <style>
+    *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#f5f5eb;color:#203f33;font-family:system-ui,sans-serif}
+    #salinas{display:block;width:100%;height:100%;outline:none;touch-action:none}
+    #carga{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:#f5f5eb}
+    #carga[hidden]{display:none}h1{font-size:clamp(24px,4vw,38px);margin:0 0 14px}p{max-width:460px;line-height:1.6;margin:8px auto}
+    progress{width:min(320px,80vw);height:12px;margin:20px auto;accent-color:#203f33}button{padding:12px 22px;border:0;background:#203f33;color:white;font:inherit;cursor:pointer}
+  </style>
+</head>
+<body>
+  <canvas id="salinas" width="1280" height="720" tabindex="0" aria-label="Mapa interactivo de Salinas de Guaranda"></canvas>
+  <section id="carga" role="status" aria-live="polite">
+    <h1>Descubre Salinas</h1>
+    <p id="mensaje">Preparando el pueblo, sus paisajes y sus recorridos…</p>
+    <progress id="progreso" max="1" value="0" aria-label="Cargando el mapa"></progress>
+    <button id="reintentar" hidden>Volver a intentar</button>
+  </section>
+  <noscript>Activa JavaScript para explorar el mapa de Salinas.</noscript>
+  <script>
+    const canvas=document.getElementById('salinas'),carga=document.getElementById('carga');
+    const progreso=document.getElementById('progreso'),mensaje=document.getElementById('mensaje');
+    const anfitrion=window.parent!==window?window.parent:window.opener;
+    const integrado=new URLSearchParams(location.search).has('integrado')&&anfitrion;
+    let escenaLista=false,instanciaLista=false,revision=-1;
+    function avisar(datos){if(integrado)anfitrion.postMessage({...datos,canal:'salinas-unity-v1',revision},location.origin);}
+    function listo(){
+      if(escenaLista&&instanciaLista&&integrado){
+        window.salinasUnity.SendMessage('RecorridoSalinas','LimpiarDesdeWeb','Busca un recorrido en la página.');
+        avisar({tipo:'listo'});
+      }
+    }
+    window.salinasNotificar=aviso=>{
+      if(aviso.tipo==='listo'){escenaLista=true;listo();}
+      else avisar(aviso);
+    };
+    window.addEventListener('message',evento=>{
+      const dato=evento.data;
+      if(!integrado||evento.origin!==location.origin||evento.source!==anfitrion||
+         !dato||dato.canal!=='salinas-unity-v1'||!Number.isSafeInteger(dato.revision)||
+         dato.revision<revision||!escenaLista||!instanciaLista)return;
+      if(dato.tipo!=='ruta'&&dato.tipo!=='limpiar')return;
+      revision=dato.revision;
+      if(dato.tipo==='ruta'&&typeof dato.json==='string'){
+        canvas.focus({preventScroll:true});
+        window.salinasUnity.SendMessage('RecorridoSalinas','CargarYReproducir',dato.json);
+      }else if(dato.tipo==='limpiar'){
+        window.salinasUnity.SendMessage('RecorridoSalinas','LimpiarDesdeWeb','Busca un recorrido actualizado en la página.');
+      }
+    });
+    function mostrarError(error){
+      console.error('No se pudo iniciar Salinas:',error);
+      carga.hidden=false;progreso.hidden=true;
+      mensaje.textContent='No se pudo cargar el mapa. Comprueba tu conexión y vuelve a intentarlo.';
+      avisar({tipo:'error',mensaje:mensaje.textContent});
+      document.getElementById('reintentar').hidden=false;
+    }
+    document.getElementById('reintentar').addEventListener('click',()=>location.reload());
+    const cargador=document.createElement('script');
+    cargador.src='Build/{{{ LOADER_FILENAME }}}';
+    cargador.onerror=()=>mostrarError('No se encontró el cargador del mapa.');
+    cargador.onload=()=>{
+      createUnityInstance(canvas,{
+        dataUrl:'Build/{{{ DATA_FILENAME }}}',
+        frameworkUrl:'Build/{{{ FRAMEWORK_FILENAME }}}',
+        codeUrl:'Build/{{{ CODE_FILENAME }}}',
+        streamingAssetsUrl:'StreamingAssets',
+        companyName:'Salinas Viva',productName:'SalinasRecorrido',productVersion:'1.0',
+        matchWebGLToCanvasSize:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)
+      },valor=>{progreso.value=valor;}).then(instancia=>{
+        window.salinasUnity=instancia;
+        instanciaLista=true;listo();
+        carga.hidden=true;canvas.focus();
+      }).catch(mostrarError);
+    };
+    document.body.appendChild(cargador);
+  </script>
+</body>
+</html>

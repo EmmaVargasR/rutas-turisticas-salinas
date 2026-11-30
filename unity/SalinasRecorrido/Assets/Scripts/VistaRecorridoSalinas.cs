@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Paisaje y presentación. Las posiciones son ilustrativas, no coordenadas reales.
-public sealed class VistaRecorridoSalinas
+// Base cartográfica local; los edificios detallados y sus alturas son ilustrativos.
+public sealed partial class VistaRecorridoSalinas
 {
     public Transform Marcador { get; private set; }
     public LineRenderer Linea { get; private set; }
@@ -16,7 +16,8 @@ public sealed class VistaRecorridoSalinas
     readonly Color oro = new Color(0.91f, 0.62f, 0.22f);
     readonly Color tintaSuave = new Color(0.35f, 0.43f, 0.36f);
     Camera camara;
-    GUIStyle titulo, subtitulo, texto, pequeno, cifra, nombre, etiqueta, boton, secundario;
+    GUIStyle titulo, subtitulo, texto, informacion, pequeno, cifra, nombre, etiqueta, boton, secundario;
+    GUIStyle vistaOpcion, vistaElegida, estadoRecorrido;
     float escala, ancho, alto;
     bool compacto;
 
@@ -116,6 +117,7 @@ public sealed class VistaRecorridoSalinas
 
     void CrearMundo()
     {
+        QualitySettings.antiAliasing=4;
         var fondo = new GameObject("Fondo").AddComponent<Camera>(); fondo.transform.SetParent(raiz);
         fondo.depth = -10; fondo.cullingMask = 0; fondo.clearFlags = CameraClearFlags.SolidColor; fondo.backgroundColor = papel;
         camara = new GameObject("Camara del recorrido").AddComponent<Camera>(); camara.transform.SetParent(raiz);
@@ -126,27 +128,14 @@ public sealed class VistaRecorridoSalinas
         luz.shadows = LightShadows.Soft;
         RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
         RenderSettings.ambientLight = new Color(.40f,.44f,.38f);
-        Figura("Base de tierra",PrimitiveType.Cube,new Vector3(0,-.4f,0),new Vector3(20,.65f,11),new Color(.43f,.46f,.32f));
-        Figura("Pradera",PrimitiveType.Cube,new Vector3(0,-.055f,0),new Vector3(20,.12f,11),new Color(.55f,.65f,.39f));
-        Farallon(new Vector3(-5,0,3.1f),2.1f,3.1f,new Color(.43f,.45f,.38f));
-        Farallon(new Vector3(2.8f,0,3.4f),1.9f,2.8f,new Color(.47f,.49f,.41f));
-        foreach (var p in new[] {new Vector3(-8,0,2),new Vector3(-8.6f,0,-.5f),new Vector3(-7,0,3.8f),new Vector3(-1,0,4.3f),new Vector3(0,0,3.9f),new Vector3(7.4f,0,3),new Vector3(8.7f,0,1.2f),new Vector3(8.8f,0,-2.6f)}) Arbol(p,1.4f);
-        var parque = posiciones[2];
-        Figura("Plaza circular",PrimitiveType.Cylinder,parque+Vector3.up*.06f,new Vector3(3,.07f,3),new Color(.81f,.78f,.64f));
-        Figura("Fuente",PrimitiveType.Cylinder,parque+new Vector3(-.65f,.22f,.4f),new Vector3(1.3f,.16f,1.3f),new Color(.58f,.61f,.54f));
-        Figura("Agua de la fuente",PrimitiveType.Cylinder,parque+new Vector3(-.65f,.39f,.4f),new Vector3(1.08f,.025f,1.08f),new Color(.34f,.65f,.68f));
-        Figura("Centro de la fuente",PrimitiveType.Sphere,parque+new Vector3(-.65f,.53f,.4f),Vector3.one*.35f,new Color(.81f,.81f,.69f));
-        Arbol(parque+new Vector3(-1.5f,0,.7f),1.1f); Arbol(parque+new Vector3(1.4f,0,.9f),1.2f);
-        Edificio(posiciones[4]+Vector3.forward*1.25f,false); Edificio(posiciones[5]+Vector3.forward*1.25f,true);
-        var minas = posiciones[6]+Vector3.forward*1.2f;
-        for(int i=0;i<4;i++) {
-            Figura("Terraza salinera",PrimitiveType.Cube,minas+new Vector3(0,.08f+i*.13f,.15f*i),new Vector3(2.8f-i*.35f,.15f,2.2f-i*.3f),new Color(.82f,.79f,.66f));
-        }
-        Figura("Poza salinera",PrimitiveType.Cylinder,minas+new Vector3(0,.62f,.4f),new Vector3(1.2f,.025f,.9f),new Color(.79f,.62f,.30f));
-        for(int i=0;i<3;i++) Figura("Sal",PrimitiveType.Sphere,minas+new Vector3(-.8f+i*.55f,.55f,-.5f),new Vector3(.65f,.45f,.5f),new Color(.94f,.93f,.84f));
+        CrearBaseCartografica();
+        CrearPaisajeSalinas();
+        CrearPlazaCentral(posiciones[2]);
+        CrearEdificioReferenciado(posiciones[4],false); CrearEdificioReferenciado(posiciones[5],true);
+        CrearMinas();
         Linea = new GameObject("Ruta de C++").AddComponent<LineRenderer>(); Linea.transform.SetParent(raiz);
         var matLinea = new Material(Shader.Find("Sprites/Default")); recursos.Add(matLinea);
-        Linea.sharedMaterial = matLinea; Linea.widthMultiplier = .18f; Linea.numCapVertices = 6;
+        Linea.sharedMaterial = matLinea; Linea.widthMultiplier = .045f; Linea.numCapVertices = 6;
         Linea.startColor = Linea.endColor = oro; Linea.positionCount = 0;
         var persona = new GameObject("Visitante"); persona.transform.SetParent(raiz); Marcador = persona.transform;
         foreach(var pieza in new[] {
@@ -156,17 +145,50 @@ public sealed class VistaRecorridoSalinas
             Figura("Pie izquierdo",PrimitiveType.Cube,new Vector3(-.12f,-.77f,-.02f),new Vector3(.16f,.25f,.28f),bosque),
             Figura("Pie derecho",PrimitiveType.Cube,new Vector3(.12f,-.77f,-.02f),new Vector3(.16f,.25f,.28f),bosque)
         }) pieza.transform.SetParent(Marcador,false);
+        var halo=Figura("Indicador del visitante",PrimitiveType.Cylinder,new Vector3(0,-.90f,0),new Vector3(3.4f,.02f,3.4f),oro);
+        halo.transform.SetParent(Marcador,false);
+        Marcador.localScale=Vector3.one*.10f;
         // Las piezas se crearon en coordenadas locales alrededor del origen.
     }
 
     public void AjustarCamara()
     {
+        if(Linea!=null)Linea.enabled=!detallePlaza && (!DetalleMinas||mostrarAccesoMinas) && !DetalleMuseo;
         compacto = Screen.width < Screen.height * 1.25f;
         escala = Mathf.Max(.5f,Mathf.Min(Screen.width/(compacto?700f:1280f),Screen.height/720f));
         ancho = Screen.width/escala; alto = Screen.height/escala;
-        camara.rect = compacto ? new Rect(0,.32f,1,.49f) : new Rect(.01f,.19f,.73f,.62f);
+        // Aprovecha el espacio real entre la fila de botones y la barra inferior.
+        // En horizontal deja libre el panel de información de los lugares.
+        float izquierda=compacto?16:24;
+        float derecha=compacto?ancho-16:ancho-350;
+        float superior=174,inferior=Mathf.Max(204,alto-151);
+        camara.rect=new Rect(izquierda/ancho,(alto-inferior)/alto,
+            Mathf.Max(40,derecha-izquierda)/ancho,(inferior-superior)/alto);
         float aspecto = Screen.width*camara.rect.width/(Screen.height*camara.rect.height);
-        camara.orthographicSize = Mathf.Max(5.1f,11f/aspecto);
+        if(vistaPaisaje) {
+            var centro=posiciones[2]+new Vector3(-1.15f,1.35f,3.20f);
+            camara.transform.position=centro+new Vector3(0,10,-18);
+            camara.transform.LookAt(centro);
+            camara.orthographicSize=Mathf.Max(4.60f,8.5f/aspecto);
+        } else if(detallePlaza) {
+            var centro=posiciones[2]+new Vector3(.05f,.28f,.5f);
+            camara.transform.position=centro+new Vector3(0,7,-9);
+            camara.transform.LookAt(centro);
+            camara.orthographicSize=Mathf.Max(1.35f,2.7f/aspecto);
+        } else {
+            var centro=CentroMapa();
+            if(vistaSuperior) {
+                camara.transform.position=centro+Vector3.up*35;
+                camara.transform.rotation=Quaternion.Euler(90,0,0);
+                camara.orthographicSize=Mathf.Max(12.8f,14.5f/aspecto);
+            } else {
+                camara.transform.position=centro+(DetalleMuseo?new Vector3(0,12,26):new Vector3(0,18,-23));
+                camara.transform.LookAt(centro);
+                camara.orthographicSize=Mathf.Max(8.5f,14.5f/aspecto);
+            }
+        }
+        camara.transform.position += desplazamientoCamara;
+        camara.orthographicSize *= zoomCamara;
     }
 
     Texture2D Fondo(Color color)
@@ -177,21 +199,28 @@ public sealed class VistaRecorridoSalinas
     GUIStyle Estilo(int tamano, Color color, bool negrita = false)
     {
         var estilo = new GUIStyle(GUI.skin.label) {fontSize=tamano,fontStyle=negrita?FontStyle.Bold:FontStyle.Normal,wordWrap=true};
-        estilo.normal.textColor=color; return estilo;
+        estilo.normal.textColor=estilo.hover.textColor=estilo.active.textColor=estilo.focused.textColor=color;
+        return estilo;
     }
 
     void PrepararEstilos()
     {
         if(titulo!=null)return;
         titulo=Estilo(34,bosque,true); subtitulo=Estilo(15,tintaSuave); texto=Estilo(18,bosque);
+        informacion=Estilo(16,bosque);
         pequeno=Estilo(14,tintaSuave); cifra=Estilo(30,bosque,true); nombre=Estilo(17,bosque,true);
         etiqueta=Estilo(14,bosque,true); etiqueta.alignment=TextAnchor.MiddleCenter;
-        boton=new GUIStyle(GUI.skin.button){fontSize=18,fontStyle=FontStyle.Bold,border=new RectOffset(),padding=new RectOffset(12,12,8,8)};
+        etiqueta.hover.textColor=etiqueta.active.textColor=bosque;
+        nombre.hover.textColor=nombre.active.textColor=bosque;
+        boton=new GUIStyle(GUI.skin.button){fontSize=18,fontStyle=FontStyle.Bold,border=new RectOffset(),padding=new RectOffset(12,12,8,8),alignment=TextAnchor.MiddleCenter,wordWrap=false,contentOffset=Vector2.zero,fixedWidth=0,fixedHeight=0};
         boton.normal.background=Fondo(bosque); boton.hover.background=Fondo(new Color(.23f,.38f,.27f));
         boton.active.background=Fondo(new Color(.10f,.20f,.16f));
         boton.normal.textColor=boton.hover.textColor=boton.active.textColor=Color.white;
         secundario=new GUIStyle(boton); secundario.normal.background=Fondo(new Color(.88f,.91f,.83f));
         secundario.normal.textColor=bosque;
+        vistaOpcion=new GUIStyle(secundario);
+        vistaElegida=new GUIStyle(boton);
+        estadoRecorrido=new GUIStyle(texto){wordWrap=false,clipping=TextClipping.Clip};
     }
 
     void Rectangulo(Rect rect, Color color)
@@ -204,24 +233,50 @@ public sealed class VistaRecorridoSalinas
         Rectangulo(rect,new Color(.82f,.86f,.78f)); Rectangulo(new Rect(rect.x+1,rect.y+1,rect.width-2,rect.height-2),Color.white);
     }
 
+    public void VerRecorrido()
+    {
+        detallePlaza=false;vistaPaisaje=false;lugarSeleccionado=0;
+        // Recupera el encuadre general para que se vea la nueva línea completa.
+        RestablecerCamara();AjustarCamara();
+    }
+
     public void Dibujar(RecorridoSalinas.Ruta ruta,int tramoActual,float metros,float minutos,bool reproduciendo,string estado,string error,Action reproducir,Action reiniciar)
     {
         PrepararEstilos();
         GUI.matrix=Matrix4x4.Scale(new Vector3(escala,escala,1));
-        GUI.Label(new Rect(28,18,ancho-56,24),"SALINAS DE GUARANDA  /  CAMINOS POR DESCUBRIR",subtitulo);
-        GUI.Label(new Rect(26,47,ancho-52,48),"Tu recorrido, paso a paso.",titulo);
-        GUI.Label(new Rect(28,99,ancho-56,25),"Vista previa · recorrido de ejemplo · animación acelerada",pequeno);
+        GUI.Label(new Rect(28,18,ancho-56,24),"SALINAS DE GUARANDA",subtitulo);
+        GUI.Label(new Rect(26,47,ancho-52,48),vistaPaisaje?"Salinas, entre peñones.":detallePlaza?"La plaza central de Salinas.":DetalleMinas?"Las vertientes de sal.":DetalleMuseo?"Museo Salinas Yuyay.":"Tu recorrido, paso a paso.",titulo);
+        GUI.Label(new Rect(28,99,ancho-56,25),vistaPaisaje?"Farallones y naturaleza de Salinas · relieve aproximado":detallePlaza?"La iglesia, el parque y las fachadas del centro":DetalleMinas?"Pozas y tradición de la sal · representación aproximada":DetalleMuseo?"Memoria del pueblo y elaboración tradicional de sal":vistaSuperior?"Vista superior · norte arriba · recorrido aproximado":"Explora los lugares y sigue el recorrido · trazado aproximado",pequeno);
+        GUI.enabled=!reproduciendo;
+        if(GUI.Button(new Rect(28,130,180,36),detallePlaza?"Ver recorrido":"Acercar plaza",secundario)) {
+            vistaPaisaje=false; detallePlaza=!detallePlaza; RestablecerCamara(); AjustarCamara();
+        }
+        GUI.enabled=true;
+        bool superiorActiva=vistaSuperior&&!detallePlaza&&!vistaPaisaje;
+        if(GUI.Button(new Rect(220,130,180,36),new GUIContent("Desde arriba","Ver el mapa desde arriba; Vista inicial recupera el encuadre general"),superiorActiva?vistaElegida:vistaOpcion)&&!superiorActiva)CambiarVista(true);
+        if(GUI.Button(new Rect(412,130,164,36),"Vista inicial",secundario)) {
+            vistaPaisaje=false; vistaSuperior=false; detallePlaza=false; lugarSeleccionado=0; RestablecerCamara(); AjustarCamara();
+        }
+        if(GUI.Button(new Rect(588,130,compacto?110:180,36),compacto?"Peñones":"Ver farallones",secundario)) {
+            vistaPaisaje=true; vistaSuperior=false; detallePlaza=false; lugarSeleccionado=0; RestablecerCamara(); AjustarCamara();
+        }
         if (ruta!=null) {
             foreach(var par in posiciones) {
-                var punto=camara.WorldToScreenPoint(par.Value+Vector3.up*2.25f);
-                var rect=new Rect(punto.x/escala-80,(Screen.height-punto.y)/escala-12,160,28);
-                Rectangulo(rect,new Color(.98f,.98f,.94f,.95f));
-                GUI.Label(rect,NombreCorto(par.Key),etiqueta);
+                if(par.Key==6 && DetalleMinas)continue;
+                if(par.Key==4 && DetalleMuseo)continue;
+                var punto=camara.WorldToScreenPoint(par.Value+Vector3.up*.12f);
+                float dx=par.Key==4?14:par.Key==5?-126:-56;
+                float dy=par.Key==4?6:par.Key==6?-32:-20;
+                var rect=new Rect(punto.x/escala+dx,(Screen.height-punto.y)/escala+dy,112,28);
+                if(!EtiquetaVisible(rect))continue;
+                Rectangulo(rect,par.Key==lugarSeleccionado?new Color(.95f,.78f,.43f):new Color(.98f,.98f,.94f,.95f));
+                if(GUI.Button(rect,NombreCorto(par.Key),etiqueta)) lugarSeleccionado=par.Key;
             }
         }
         float x=compacto?24:ancho-330, y=compacto?alto*.70f:142;
         float w=compacto?ancho-48:304;
-        if(!compacto) {
+        if(lugarSeleccionado!=0) DibujarFicha(ruta);
+        else if(!compacto) {
             Panel(new Rect(x,y,w,alto-y-139));
             GUI.Label(new Rect(x+20,y+18,w-40,24),"TU RECORRIDO",subtitulo);
             if(ruta!=null) {
@@ -233,32 +288,41 @@ public sealed class VistaRecorridoSalinas
                     float fila=y+151+i*48;
                     Rectangulo(new Rect(x+20,fila,28,28),i<=tramoActual?new Color(.84f,.91f,.70f):new Color(.93f,.94f,.90f));
                     GUI.Label(new Rect(x+20,fila,28,28),(i+1).ToString(),etiqueta);
-                    GUI.Label(new Rect(x+60,fila+3,w-76,40),NombreCorto(ruta.lugares[i].id),nombre);
+                    if(GUI.Button(new Rect(x+60,fila+3,w-76,40),NombreCorto(ruta.lugares[i].id)+"  ›",nombre)) lugarSeleccionado=ruta.lugares[i].id;
                 }
             }
         }
+        GUI.Label(new Rect(28,alto-145,compacto?ancho-56:ancho-380,24),"Arrastra para explorar · Rueda para acercar · Pulsa un lugar",pequeno);
         float barraY=alto-116;
         Panel(new Rect(24,barraY,ancho-48,90));
         GUI.enabled=ruta!=null&&ruta.tramos.Length>0;
-        if(GUI.Button(new Rect(40,barraY+17,168,42),reproduciendo?"Pausar":"Reproducir",boton)) reproducir();
+        if(GUI.Button(new Rect(40,barraY+17,168,42),reproduciendo?"Pausar":"Reproducir",boton)) {
+            if(!reproduciendo && detallePlaza) { detallePlaza=false; RestablecerCamara(); AjustarCamara(); }
+            reproducir();
+        }
         if(GUI.Button(new Rect(220,barraY+17,125,42),"Reiniciar",secundario)) reiniciar();
         GUI.enabled=true;
         float inicio=compacto?370:380;
         if(ancho>650) {
-            GUI.Label(new Rect(inicio,barraY+12,ancho-inicio-48,26),string.IsNullOrEmpty(error)?estado:error,texto);
-            float progreso=ruta!=null&&ruta.tiempoTotal>0?Mathf.Clamp01(minutos/ruta.tiempoTotal):0;
+            string estadoCorto=estado;
+            if(ruta!=null&&minutos>0) {
+                estadoCorto=tramoActual<ruta.tramos.Length?NombreCorto(ruta.tramos[tramoActual].origen)+" a "+NombreCorto(ruta.tramos[tramoActual].destino):"Llegaste a "+NombreCorto(ruta.lugares[ruta.lugares.Length-1].id)+".";
+            }
+            GUI.Label(new Rect(inicio,barraY+12,ancho-inicio-48,26),new GUIContent(string.IsNullOrEmpty(error)?estadoCorto:error,estado),estadoRecorrido);
+            float progreso=ruta!=null?(ruta.tramos.Length==0?1:Mathf.Clamp01(minutos/ruta.tiempoTotal)):0;
             float largo=Mathf.Max(20,ancho-inicio-72);
             Rectangulo(new Rect(inicio,barraY+48,largo,7),new Color(.88f,.91f,.84f));
             Rectangulo(new Rect(inicio,barraY+48,largo*progreso,7),oro);
-            GUI.Label(new Rect(inicio,barraY+62,largo,22),string.Format("{0:0} m recorridos   ·   {1:0.0} min aproximados   ·   {2:0}%",metros,minutos,progreso*100),pequeno);
+            GUI.Label(new Rect(inicio,barraY+62,largo,22),string.Format("{0:0} m · {1:0.0} min aprox. · {2:0}%",metros,minutos,progreso*100),pequeno);
         }
-        GUI.Label(new Rect(28,alto-22,ancho-56,22),"Representación ilustrativa, sin escala geográfica. Los tiempos no incluyen visitas.",pequeno);
+        GUI.Label(new Rect(28,alto-22,ancho-56,22),"© OpenStreetMap y colaboradores · Google Maps · Alturas, accesos y empalme ilustrativos",pequeno);
         GUI.matrix=Matrix4x4.identity;
+        ManejarExploracion();
     }
 
     static string NombreCorto(int id)
     {
-        switch(id) {case 2:return "Parque central";case 4:return "Museo Yuyay";case 5:return "Confites";case 6:return "Minas de Sal";default:return "Lugar "+id;}
+        switch(id) {case 2:return "Plaza central";case 4:return "Museo Yuyay";case 5:return "Confites";case 6:return "Minas de Sal";default:return "Lugar "+id;}
     }
 
     public void Liberar()

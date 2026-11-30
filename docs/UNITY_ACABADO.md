@@ -2,6 +2,8 @@
 
 Comprobado el 24 de noviembre de 2026 en Unity 6000.6.4f1 abierto desde Hub por el usuario. La licencia Personal sí permite abrir y ejecutar el proyecto; el resultado anterior del arranque por lotes no representaba su estado en Hub.
 
+> Corrección posterior: la fuente no existe en la plaza central y fue retirada. La revisión basada en fotos del usuario está descrita en [PLAZA_CENTRAL.md](PLAZA_CENTRAL.md). Las capturas de este documento corresponden al acabado anterior.
+
 ## Cambio visual
 
 Se sustituyeron cuatro bloques por un paisaje ilustrativo con parque y fuente, museo con tejado, local de Confites, terrazas de sal, farallones y árboles. Un visitante con mochila recorre las conexiones. La cámara utiliza mejor el área disponible y los nombres son etiquetas de pantalla. El panel lateral muestra las paradas y totales; los controles inferiores incluyen barra de progreso y contadores. La paleta emplea verdes, crema y ocre relacionados con la web.

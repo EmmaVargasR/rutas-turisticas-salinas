@@ -1,0 +1,37 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Plaza central",
+        "fuente": "https://maps.app.goo.gl/oVBsPqv7yW81YPQo7?g_st=ic",
+        "confirmacion": "Marcador aportado por el usuario",
+        "fecha": "2026-11-27"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.0188418,
+          -1.404804
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Minas de Sal de Salinas",
+        "fuente": "https://maps.app.goo.gl/ff4sP8AtEPk4MpFw7",
+        "confirmacion": "Lugar seleccionado en Google Maps",
+        "fecha": "2026-11-27"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.0201337,
+          -1.407602
+        ]
+      }
+    }
+  ]
+}

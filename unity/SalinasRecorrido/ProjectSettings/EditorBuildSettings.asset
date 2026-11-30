@@ -4,5 +4,8 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/RecorridoSalinas.unity
+    guid: 4e3c527b06d2aa445a1116d9e99ba50c
   m_configObjects: {}
