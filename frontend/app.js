@@ -1,4 +1,6 @@
 import { DiagramaMapa } from './diagrama.js';
+import { mostrarEnUnity, limpiarUnity } from './explorar.js';
+import { irAPagina } from './navegacion.js';
 const $ = selector => document.querySelector(selector);
 let mapa = { lugares: [], caminos: [] };
 let ocupado = false;
@@ -10,6 +12,7 @@ const caminoForm = $('#camino-form');
 const campo = (form, nombre) => form.elements.namedItem(nombre);
 const diagrama = new DiagramaMapa(document.querySelector('#mapa-visual'), (lugar, extremo) => {
   if (ocupado || !lugar.activo) return;
+  irAPagina('recorridos');
   campo(rutaForm, extremo).value = String(lugar.id);
   limpiarRuta('La selección cambió. Pulsa Buscar recorrido para actualizar el resultado.');
   mensaje(`${extremo === 'origen' ? 'Origen' : 'Destino'} seleccionado: ${lugar.nombre}.`);
@@ -106,26 +109,72 @@ function pedirEliminacion(tipo, id, nombre) {
     : `¿Eliminar el camino #${id} en todos sus sentidos?`;
   $('#confirmacion').showModal();
 }
+function presentacionLugar(lugar) {
+  const nombres = {
+    'Parque central de Salinas': 'Parque central',
+    'Minas de Sal / Vertientes de Agua Sal': 'Minas de sal',
+  };
+  return {
+    nombre: nombres[lugar.nombre] || lugar.nombre,
+    descripcion: lugar.nombre === 'Parque central de Salinas'
+      ? (lugar.descripcion || '').split(' Para la estimación al museo')[0]
+      : lugar.descripcion,
+  };
+}
 function dibujarLugares() {
   const consulta = $('#buscar-lugar').value.trim().toLocaleLowerCase('es');
-  const visibles = mapa.lugares.filter(l => `${l.id} ${l.nombre} ${l.categoria}`.toLocaleLowerCase('es').includes(consulta));
+  const visibles = mapa.lugares.filter(l => `${l.id} ${l.nombre} ${l.categoria}`.toLocaleLowerCase('es').includes(consulta)).sort((a, b) => a.id - b.id);
   const catalogo = $('#catalogo');
   catalogo.replaceChildren();
-  if (!visibles.length) catalogo.append(nodo('p', mapa.lugares.length ? 'No hay coincidencias con tu búsqueda.' : 'Aún no hay lugares. Registra el primero con el formulario.', 'empty'));
+  if (!visibles.length) catalogo.append(nodo('p', mapa.lugares.length ? 'No hay coincidencias con tu búsqueda.' : 'Pronto encontrarás aquí los lugares para conocer en Salinas.', 'empty'));
   for (const l of visibles) {
+    const presentacion = presentacionLugar(l);
     const tarjeta = nodo('article', undefined, 'item-card');
+    tarjeta.append(fotografiaLugar(l));
     const titulo = nodo('div', undefined, 'panel-heading');
-    titulo.append(nodo('span', `${l.categoria} · #${l.id}`, 'item-meta'), nodo('span', l.activo ? 'Activo' : 'Inactivo', l.activo ? 'status-pill' : 'status-pill inactive'));
-    tarjeta.append(titulo, nodo('h4', l.nombre), nodo('p', l.descripcion || 'Sin descripción.'));
-    const botones = nodo('div', undefined, 'item-actions');
-    botones.append(accion(`Editar lugar #${l.id}`, () => editarLugar(l)), accion(`Eliminar lugar #${l.id}`, () => pedirEliminacion('lugares', l.id, l.nombre), true));
-    tarjeta.append(botones);
+    titulo.append(nodo('span', `${l.categoria} · #${l.id}`, 'item-meta'));
+    tarjeta.append(titulo, nodo('h4', presentacion.nombre), nodo('p', presentacion.descripcion || 'Sin descripción.'));
     catalogo.append(tarjeta);
   }
 }
+// Se asocian por nombre, para no asignar una foto ajena si se reutiliza un ID.
+function fotografiaLugar(lugar) {
+  const nombre = lugar.nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const fotos = {
+    'mirador el gavilan': ['mirador-el-gavilan.png', 'Atardecer de tonos anaranjados sobre un mar de nubes y las siluetas de las montañas, desde el Mirador El Gavilán.'],
+    'laguna de los suenos': ['laguna-de-los-suenos.png', 'Agua de la Laguna de los Sueños junto a una pequeña cascada, un puente de madera y vegetación al pie del farallón.'],
+    'fabrica de confites el salinerito': ['fabrica-de-confites.png', 'Elaboración de chocolates en la fábrica de confites, con bandejas de bombones y una trabajadora con indumentaria de producción.'],
+    'parque central de salinas': ['plaza-central.png', 'Letras de Salinas en la plaza central, con la iglesia y las fachadas al fondo.'],
+    'museo salinas yuyay': ['museo-salinas-yuyay.png', 'Edificio del Museo Salinas Yuyay, con paredes claras, ventanas de madera y cubierta roja.'],
+    'minas de sal / vertientes de agua sal': ['minas-de-sal.png', 'Pozas de agua amarillenta sobre superficies minerales ocres en las minas de sal.'],
+  };
+  const foto = fotos[nombre];
+  if (!foto) {
+    const pendiente = nodo('div', undefined, 'lugar-foto-pendiente');
+    pendiente.append(nodo('span', lugar.categoria || 'Salinas', 'eyebrow'), nodo('span', 'Fotografía pendiente'));
+    return pendiente;
+  }
+  const boton = nodo('button', undefined, 'lugar-foto');
+  boton.type = 'button';
+  boton.dataset.foto = `assets/salinas/${foto[0]}`;
+  boton.dataset.titulo = presentacionLugar(lugar).nombre;
+  boton.dataset.alt = foto[1];
+  boton.setAttribute('aria-label', `Ampliar fotografía: ${boton.dataset.titulo}`);
+  const imagen = nodo('img');
+  imagen.src = boton.dataset.foto;
+  imagen.alt = foto[1];
+  imagen.loading = 'lazy';
+  imagen.decoding = 'async';
+  imagen.addEventListener('error', () => {
+    const aviso = nodo('div', 'Fotografía no disponible', 'lugar-foto-pendiente');
+    boton.replaceWith(aviso);
+  }, { once: true });
+  boton.append(imagen);
+  return boton;
+}
 function dibujar() {
   actualizarBotonRuta();
-  $('#contador').textContent = String(mapa.lugares.length);
+
   $('#contador-caminos').textContent = String(mapa.caminos.length);
   dibujarLugares();
   const lista = $('#lista-caminos');
@@ -223,6 +272,7 @@ function actualizarBotonRuta() {
   $('#buscar-ruta').disabled = ocupado || !mapa.lugares.some(lugar => lugar.activo);
 }
 function limpiarRuta(texto) {
+  limpiarUnity();
   diagrama.seleccionarExtremos($('#origen').value, $('#destino').value);
   diagrama.resaltarRuta(null);
   ++revisionRuta;
@@ -231,6 +281,7 @@ function limpiarRuta(texto) {
   salida.replaceChildren(nodo('p', texto));
 }
 function mostrarRuta(ruta) {
+  mostrarEnUnity(ruta);
   diagrama.resaltarRuta(ruta);
   const salida = $('#resultado-ruta');
   salida.replaceChildren();
@@ -241,8 +292,10 @@ function mostrarRuta(ruta) {
   const formato = valor => valor.toLocaleString('es-EC', { maximumFractionDigits: 3 });
   salida.append(nodo('h3', ruta.criterio === 'distancia' ? 'Ruta de menor distancia' : 'Ruta de menor tiempo'));
   const verEsquema = nodo('a', 'Ver recorrido en el esquema →', 'route-map-link');
-  verEsquema.href = '#mapa-visual';
+  verEsquema.href = '/esquema';
   salida.append(verEsquema);
+  const verMapa=nodo('a','Ver recorrido en el mapa interactivo','route-map-link');
+  verMapa.href='/explorar-salinas';salida.append(verMapa);
   const totales = nodo('div', undefined, 'route-totals');
   totales.append(nodo('p', `${formato(ruta.distanciaTotal)} metros`, 'route-metric'), nodo('p', `${formato(ruta.tiempoTotal)} minutos estimados`, 'route-metric'));
   salida.append(totales);
@@ -309,7 +362,11 @@ $('#confirmar-carga').addEventListener('click', () => {
 });
 nuevoLugar();
 nuevoCamino();
-actualizar().catch(error => { mensaje(error.message, true); $('#estado').textContent = 'Inicia el programa de C++ para cargar el catálogo.'; });
+actualizar().catch(error => {
+  mensaje(error.message, true);
+  $('#estado').textContent = 'Inicia el programa de C++ para cargar el catálogo.';
+  $('#catalogo').replaceChildren(nodo('p', 'No se pudieron cargar los lugares. Vuelve a cargar la página para intentarlo de nuevo.', 'empty'));
+});
 
 
 

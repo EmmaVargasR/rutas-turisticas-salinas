@@ -25,6 +25,17 @@ int main(int argc, char* argv[]) {
             }
         });
         if (!servidor.set_mount_point("/", "./frontend")) throw std::runtime_error("No se encontro frontend. Ejecuta iniciar.ps1 desde el proyecto.");
+        servidor.Get(R"(/(conoce-salinas|explorar-salinas|lugares|caminos|esquema|recorridos)/?)",
+            [](const httplib::Request&, httplib::Response& respuesta) {
+                respuesta.set_file_content("./frontend/index.html", "text/html; charset=utf-8");
+            });
+        // La exportación es opcional: el catálogo sigue funcionando si falta.
+        servidor.set_file_extension_and_mimetype_mapping("unityweb", "application/octet-stream");
+        servidor.set_file_extension_and_mimetype_mapping("wasm", "application/wasm");
+        servidor.set_mount_point("/visor-salinas/", "./build/unity-web");
+        servidor.Get("/visor-salinas", [](const httplib::Request&, httplib::Response& respuesta) {
+            respuesta.set_redirect("/visor-salinas/");
+        });
         std::cout << (recuperado ? "Mapa recuperado desde el archivo.\n" : "Sin archivo previo. El primer cambio se guardara automaticamente.\n")
                   << "Salinas | Abre http://127.0.0.1:" << puerto << '\n'
                   << "Guardado automatico activo. Pulsa Ctrl+C para detener el servidor.\n" << std::flush;

@@ -9,17 +9,17 @@ Repositorio: [EmmaVargasR/rutas-turisticas-salinas](https://github.com/EmmaVarga
 
 Descarga este repositorio o clónalo y abre PowerShell en su carpeta. Ejecuta `./iniciar.ps1` y abre `http://127.0.0.1:8080`. Se necesita un compilador C++17; el script busca g++ o el MinGW de CodeBlocks. Node.js solo es necesario para las pruebas JavaScript y HTTP.
 
-El primer arranque copia `data/mapa-inicial.txt` a `data/mapa.txt` si todavía no tienes un mapa de trabajo. Incluye cinco lugares y tres conexiones aproximadas. Tus cambios posteriores, respaldos y ejecutables permanecen en tu computadora y no se suben automáticamente al repositorio.
+El primer arranque copia `data/mapa-inicial.txt` a `data/mapa.txt` si todavía no tienes un mapa de trabajo. Incluye seis lugares y tres conexiones aproximadas. Tus cambios posteriores, respaldos y ejecutables permanecen en tu computadora y no se suben automáticamente al repositorio.
 
 GitHub conserva el proyecto; esta versión se ejecuta con su servidor C++ local. Subir los archivos no publica una aplicación web en Internet.
 
-**Extra Unity en espera:** los archivos iniciales están en [unity/README.md](unity/README.md). La escena ilustrativa ya está compilada y probada en el editor; falta exportarla e integrarla a la web. La aplicación principal funciona sin Unity.
+**Visor Unity integrado:** ejecutar `./iniciar.ps1` y abrir la sección **Explorar Salinas** en `http://127.0.0.1:8080/explorar-salinas`. El mapa se carga al pulsar su botón y se cierra con una ×. Requiere la exportación en `build/unity-web`; si falta, el catálogo y el planificador siguen disponibles. La generación y las comprobaciones se explican en [docs/UNITY_EXPORTACION_WEB.md](docs/UNITY_EXPORTACION_WEB.md). Al buscar un recorrido, la página envía el resultado de C++ a Unity para animarlo. Ver [conexión y alcance](docs/UNITY_RUTAS_CPP.md); el arranque automático y la llegada ya se comprobaron en el navegador integrado. La exportación también puede probarse por separado con `node unity/tools/servir-exportacion.cjs` en el puerto 8081.
 
 ## Estado actual
 
 La web administra el grafo real de C++. Permite:
 
-- Registrar, buscar por nombre/categoría/ID, editar y eliminar lugares.
+- Consultar el catálogo de seis lugares, buscar por nombre/categoría/ID y ampliar sus fotografías.
 - Crear caminos unidireccionales o bidireccionales.
 - Editar distancia, tiempo y disponibilidad de un camino.
 - Eliminar caminos en todos sus sentidos.
@@ -29,7 +29,7 @@ La web administra el grafo real de C++. Permite:
 
 **Guardado automático:** cada alta, edición o eliminación se guarda en `data/mapa.txt`. Al iniciar se carga y valida ese archivo. El mapa conserva lugares, caminos, estados y medidas al cerrar el servidor. El esquema visual ya presenta los lugares, caminos y recorridos calculados.
 
-La portada y la galería muestran las cinco fotografías de Salinas compartidas por el usuario, con ampliación y textos alternativos. Las fotografías no representan el trazado de las rutas; el esquema de conexiones tampoco es un mapa geográfico. El mapa incluye la Laguna de los Sueños conservada y un recorrido inicial Parque central → Museo Yuyay → Confites → Minas. Sus medidas son aproximadas; las notas de cada camino explican su procedencia y limitaciones.
+La portada y la galería muestran fotografías de Salinas compartidas por la usuaria, con ampliación y textos alternativos. El catálogo para visitantes incluye imágenes de seis atractivos, incluido el Mirador El Gavilán (ID 3). Las fotografías no representan el trazado de las rutas; el esquema de conexiones tampoco es un mapa geográfico. El mapa incluye la Laguna de los Sueños conservada y un recorrido inicial Parque central → Museo Yuyay → Confites → Minas. Sus medidas son aproximadas; las notas de cada camino explican su procedencia y limitaciones.
 
 ## Ejecutar en Windows
 

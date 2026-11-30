@@ -2,44 +2,53 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <base href="/">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Descubre Salinas de Guaranda a través de sus paisajes, su gente y sus caminos. Organiza recorridos a pie por los lugares de nuestro pueblo.">
   <title>Salinas · Caminos por descubrir</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="fotografias.css">
+  <link rel="stylesheet" href="explorar.css">
+  <link rel="stylesheet" href="tema-yuyay.css">
+  <script src="navegacion.js" type="module"></script>
   <script src="app.js" type="module"></script>
   <script src="galeria.js" type="module"></script>
+  <script src="explorar.js" type="module"></script>
 </head>
 <body>
   <header class="header">
-    <a class="brand" href="/" aria-label="Salinas, inicio"><span class="brand-icon">S</span> SALINAS<span class="brand-caption">CAMINOS POR DESCUBRIR</span></a>
-    <nav aria-label="Secciones"><a href="#conoce-salinas">Conoce Salinas</a><a href="#lugares">Lugares</a><a href="#caminos">Caminos</a><a href="#mapa-visual">Esquema</a><a href="#planificador">Recorridos</a></nav>
+    <a class="brand" href="/" aria-label="Salinas, inicio"><span class="brand-icon" aria-hidden="true">S</span><span class="brand-wordmark">Salinas<span class="brand-caption">RUTAS Y TERRITORIO</span></span></a>
+    <nav aria-label="Secciones"><a href="/">Conoce Salinas</a><a href="/explorar-salinas">Explorar Salinas</a><a href="/lugares">Lugares</a><a href="/caminos">Caminos</a><a href="/esquema">Esquema</a><a href="/recorridos">Recorridos</a></nav>
   </header>
   <main>
-    <section class="hero" aria-labelledby="titulo-portada">
+    <section data-paginas="conoce" class="hero" aria-labelledby="titulo-portada">
       <img class="hero-photo" src="assets/salinas/panoramica-pueblo.png" width="1080" height="675" alt="Vista de Salinas de Guaranda, con viviendas al pie de los farallones y montañas verdes." fetchpriority="high">
-      <div class="hero-copy"><p class="eyebrow">SALINAS DE GUARANDA · ECUADOR</p><h1 id="titulo-portada">Un pueblo.<br>Muchos caminos<br><em>por descubrir.</em></h1><p class="intro">Entre montañas, agua y tradición, cada camino tiene algo que contar. Descubre nuestro pueblo y prepara tu próximo recorrido a pie.</p><div class="hero-actions"><a class="primary" href="#planificador">Planear mi recorrido</a><a class="secondary" href="#conoce-salinas">Conocer Salinas</a></div></div>
-      <div class="hero-footnote"><span>Hecho desde Salinas.<br><strong>Pensado para su gente.</strong></span><button type="button" class="photo-open" data-foto="assets/salinas/panoramica-pueblo.png" data-titulo="Salinas, entre montañas" data-alt="Vista panorámica de Salinas de Guaranda al pie de los farallones.">Ampliar panorama</button></div>
+      <div class="hero-copy"><p class="eyebrow">CULTURA, PAISAJE Y COMUNIDAD</p><h1 id="titulo-portada">Descubre los <br>caminos de <br><em>Salinas.</em></h1><p class="hero-lead">Un pueblo que se conoce<br>caminando y compartiendo.</p><div class="hero-actions"><a class="primary" href="/recorridos">Planear mi recorrido</a><a class="secondary" href="/explorar-salinas">Explorar el mapa</a></div></div>
+      <div class="hero-footnote"><span><strong>Pensado para su gente.</strong></span></div>
     </section>
-    <section id="conoce-salinas" class="photo-section" aria-labelledby="titulo-galeria">
-      <div class="photo-heading"><div><p class="eyebrow">PAISAJES, MEMORIA Y COMUNIDAD</p><h2 id="titulo-galeria">Un lugar para conocer.<br><em>Una historia para compartir.</em></h2></div><p>El agua entre las rocas, la huella de la sal y las historias de su gente. Acércate a Salinas antes de elegir por dónde empezar.</p></div>
+    <section data-paginas="conoce" id="conoce-salinas" class="photo-section" aria-labelledby="titulo-galeria">
+      <div class="photo-heading"><div><h2 id="titulo-galeria">Un lugar para conocer.<br><em>Una historia para compartir.</em></h2></div><p>El agua entre las rocas, la huella de la sal y las historias de su gente.</p></div>
       <div class="photo-grid">
-        <figure class="photo-story"><button type="button" class="photo-frame" data-foto="assets/salinas/agua-y-farallones.png" data-titulo="El agua encuentra su camino" data-alt="Vegetación, un pequeño puente y una caída de agua junto a un farallón." aria-label="Ampliar fotografía: El agua encuentra su camino"><img src="assets/salinas/agua-y-farallones.png" width="592" height="518" alt="Vegetación, un pequeño puente y una caída de agua junto a un farallón." loading="lazy" decoding="async"><span>Ver fotografía</span></button><figcaption><p class="photo-category">NATURALEZA</p><h3>El agua encuentra su camino</h3><p>Rincones para detenerse y mirar con calma.</p></figcaption></figure>
-        <figure class="photo-story"><button type="button" class="photo-frame preserve-frame" data-foto="assets/salinas/paisaje-salinero.png" data-titulo="Un paisaje ligado a la sal" data-alt="Una poza de tonos amarillos y ocres, con el pueblo y las montañas al fondo. La imagen conserva su texto editorial." aria-label="Ampliar fotografía: Un paisaje ligado a la sal"><img src="assets/salinas/paisaje-salinero.png" width="1200" height="800" alt="Una poza de tonos amarillos y ocres, con el pueblo y las montañas al fondo." loading="lazy" decoding="async"><span>Ver fotografía</span></button><figcaption><p class="photo-category">IDENTIDAD</p><h3>Un paisaje ligado a la sal</h3><p>Colores y formas que son parte de nuestra historia.</p></figcaption></figure>
-        <figure class="photo-story"><button type="button" class="photo-frame" data-foto="assets/salinas/rocas-y-vertientes.png" data-titulo="La huella del agua y la piedra" data-alt="Superficie de roca con vetas claras, pequeños canales y acumulaciones de agua." aria-label="Ampliar fotografía: La huella del agua y la piedra"><img src="assets/salinas/rocas-y-vertientes.png" width="800" height="600" alt="Superficie de roca con vetas claras, pequeños canales y acumulaciones de agua." loading="lazy" decoding="async"><span>Ver fotografía</span></button><figcaption><p class="photo-category">PAISAJE</p><h3>La huella del agua y la piedra</h3><p>Detalles que también merecen ser descubiertos.</p></figcaption></figure>
-        <figure class="photo-story"><button type="button" class="photo-frame" data-foto="assets/salinas/tradicion-salinera.png" data-titulo="Historias de nuestra gente" data-alt="Un hombre mayor sostiene una pieza redonda en un espacio con recipientes y textiles de colores." aria-label="Ampliar fotografía: Historias de nuestra gente"><img src="assets/salinas/tradicion-salinera.png" width="480" height="270" alt="Un hombre mayor sostiene una pieza redonda en un espacio con recipientes y textiles de colores." loading="lazy" decoding="async"><span>Ver fotografía</span></button><figcaption><p class="photo-category">COMUNIDAD</p><h3>Historias de nuestra gente</h3><p>Un pueblo se conoce también a través de quienes lo habitan.</p></figcaption></figure>
+        <figure class="photo-story"><button type="button" class="photo-frame" data-foto="assets/salinas/farallones-salinas.png" data-titulo="Los farallones de Salinas" data-alt="Grandes paredes rocosas de los farallones de Salinas, rodeadas de árboles y una ladera verde bajo el cielo azul." aria-label="Ampliar fotografía: Los farallones de Salinas"><img src="assets/salinas/farallones-salinas.png" width="1280" height="960" alt="Farallones de Salinas con paredes rocosas, árboles y una ladera verde." loading="lazy" decoding="async"></button><figcaption><p class="photo-category">NATURALEZA</p><h3>Los farallones de Salinas</h3><p>El paisaje que acompaña a nuestro pueblo.</p></figcaption></figure>
+        <figure class="photo-story"><button type="button" class="photo-frame preserve-frame" data-foto="assets/salinas/paisaje-salinero.png" data-titulo="Un paisaje ligado a la sal" data-alt="Una poza de tonos amarillos y ocres, con el pueblo y las montañas al fondo. La imagen conserva su texto editorial." aria-label="Ampliar fotografía: Un paisaje ligado a la sal"><img src="assets/salinas/paisaje-salinero.png" width="1200" height="800" alt="Una poza de tonos amarillos y ocres, con el pueblo y las montañas al fondo." loading="lazy" decoding="async"></button><figcaption><p class="photo-category">IDENTIDAD</p><h3>Un paisaje ligado a la sal</h3><p>Colores y formas que son parte de nuestra historia.</p></figcaption></figure>
+        <figure class="photo-story"><button type="button" class="photo-frame preserve-frame" data-foto="assets/salinas/el-salinerito-historia.png" data-titulo="El Salinerito, una marca que mueve al pueblo" data-alt="Fotografía histórica de Salinas, con una persona sentada frente al pueblo y los farallones. Incluye el logotipo de El Salinerito y el texto «Febrero, 1978»." aria-label="Ampliar fotografía: El Salinerito, una marca que mueve al pueblo"><img src="assets/salinas/el-salinerito-historia.png" width="960" height="648" alt="Fotografía histórica de Salinas con el logotipo de El Salinerito y el texto «Febrero, 1978»." loading="lazy" decoding="async"></button><figcaption><p class="photo-category">TRABAJO Y COMUNIDAD</p><h3>El Salinerito, una marca que mueve al pueblo</h3><p>Detrás de cada producto hay manos, saberes e historias de nuestra gente.</p></figcaption></figure>
+        <figure class="photo-story"><button type="button" class="photo-frame" data-foto="assets/salinas/tradicion-salinera.png" data-titulo="Historias de nuestra gente" data-alt="Un hombre mayor sostiene una pieza redonda en un espacio con recipientes y textiles de colores." aria-label="Ampliar fotografía: Historias de nuestra gente"><img src="assets/salinas/tradicion-salinera.png" width="480" height="270" alt="Un hombre mayor sostiene una pieza redonda en un espacio con recipientes y textiles de colores." loading="lazy" decoding="async"></button><figcaption><p class="photo-category">COMUNIDAD</p><h3>Historias de nuestra gente</h3><p>Un pueblo se conoce también a través de quienes lo habitan.</p></figcaption></figure>
       </div>
-      <div class="photo-invitation"><p>Ahora, encuentra el camino que quieres recorrer.</p><a class="primary" href="#planificador">Elegir un recorrido</a></div>
+      <div class="photo-invitation"><p>Ahora, encuentra el camino que quieres recorrer.</p><a class="primary" href="/recorridos">Elegir un recorrido</a></div>
     </section>
-    <aside class="storage-panel" aria-labelledby="titulo-archivo">
-      <div><p class="eyebrow">TU MAPA, CONSERVADO</p><h3 id="titulo-archivo">Guardar y recuperar</h3><p id="estado-guardado" role="status">Comprobando el guardado del mapa…</p><p class="help">Cada cambio se guarda en esta computadora. Al volver a abrir el programa recuperarás los lugares y caminos.</p></div>
-      <div class="form-actions"><button type="button" class="primary" id="guardar-mapa" disabled>Guardar mapa ahora</button><button type="button" class="secondary" id="cargar-mapa" disabled>Recargar archivo guardado</button></div>
-    </aside>
-    <p id="mensaje" class="notice" role="status" aria-live="polite">Administra los lugares y caminos de tu mapa.</p>
-    <section id="lugares" aria-labelledby="titulo-lugares">
-      <div class="section-heading"><div><p class="eyebrow">01 / LUGARES DE NUESTRO PUEBLO</p><h2 id="titulo-lugares">Construyamos el catálogo</h2></div><span class="badge">ADMINISTRACIÓN</span></div>
+    <section data-paginas="explorar" hidden id="explorar-salinas" class="explorar-section" aria-labelledby="explorar-titulo">
+      <div class="section-heading"><div><h2 id="explorar-titulo">Explora Salinas</h2></div></div>
+      <p class="explorar-intro">Acércate a la plaza, descubre el museo y visita las minas de sal. Arrastra para explorar, usa la rueda para acercarte y selecciona un lugar para conocerlo.</p>
+      <div class="explorar-portada" id="explorar-portada"><img src="assets/salinas/panoramica-pueblo.png" alt="Salinas de Guaranda entre montañas y farallones" loading="lazy"><div><h3>Un paseo por nuestro pueblo</h3><p>Abre el mapa y sigue el recorrido paso a paso.</p><button type="button" class="primary" id="abrir-exploracion">Cargar mapa interactivo</button></div></div>
+      <div id="explorar-visita" hidden><div class="explorar-acciones"><button type="button" class="secondary" id="cerrar-exploracion" aria-label="Cerrar mapa" title="Cerrar mapa">×</button></div><div class="explorar-marco" id="explorar-marco"></div></div>
+      <p id="explorar-estado" class="help" role="status" aria-live="polite">El mapa se carga cuando lo abres.</p>
+      <details class="explorar-notas"><summary>Sobre el mapa y las medidas</summary><p class="help">Busca un recorrido en el planificador para verlo y animarlo aquí. El mapa representa la Plaza central, Museo Yuyay, Confites y Minas de Sal; si tu ruta contiene otros lugares o tramos sin representación, te lo indicará. Las medidas, el relieve y algunos accesos son aproximados.</p></details>
+    </section>
+    <p data-paginas="caminos" hidden id="mensaje" class="notice" role="status" aria-live="polite">Administra los lugares y caminos de tu mapa.</p>
+    <section data-paginas="lugares" hidden id="lugares" aria-labelledby="titulo-lugares">
+      <div class="section-heading"><div><h2 id="titulo-lugares">Lugares para descubrir</h2></div></div>
       <div class="admin-grid">
-        <article class="panel">
+        <article class="panel" hidden>
           <h3 id="lugar-titulo">Registrar un lugar</h3>
           <form id="lugar-form">
             <div class="form-row"><div><label for="lugar-id">ID del lugar</label><input id="lugar-id" name="id" type="number" min="1" max="2147483647" step="1" required></div><div><label for="lugar-categoria">Categoría</label><input id="lugar-categoria" name="categoria" maxlength="80" list="categorias" required placeholder="Ej. Artesanal"></div></div>
@@ -51,13 +60,13 @@
           </form>
         </article>
         <article class="panel">
-          <div class="panel-heading"><h3>Lugares registrados</h3><span id="contador" class="count">0</span></div>
+
           <label for="buscar-lugar">Buscar por nombre, categoría o ID</label><input id="buscar-lugar" type="search" placeholder="Buscar un lugar…">
           <div id="catalogo" class="item-list" aria-live="polite"><p class="empty">Cargando lugares…</p></div>
         </article>
       </div>
     </section>
-    <section id="caminos" aria-labelledby="titulo-caminos">
+    <section data-paginas="caminos" hidden id="caminos" aria-labelledby="titulo-caminos">
       <div class="section-heading"><div><p class="eyebrow">02 / CONEXIONES A PIE</p><h2 id="titulo-caminos">De un lugar a otro</h2></div><p>Distancias en metros · Tiempos en minutos</p></div>
       <div class="admin-grid">
         <article class="panel">
@@ -77,14 +86,14 @@
         <article class="panel"><div class="panel-heading"><h3>Caminos registrados</h3><span id="contador-caminos" class="count">0</span></div><div id="lista-caminos" class="item-list" aria-live="polite"><p class="empty">Cargando caminos…</p></div></article>
       </div>
     </section>
-    <section id="mapa-visual" aria-labelledby="diagrama-titulo">
+    <section data-paginas="esquema" hidden id="mapa-visual" aria-labelledby="diagrama-titulo">
       <div class="section-heading"><div><p class="eyebrow">03 / EXPLORA LAS CONEXIONES</p><h2 id="diagrama-titulo">Salinas, lugar a lugar</h2></div><span id="diagrama-conteo" class="badge">0 lugares · 0 caminos</span></div>
       <p class="map-note">Esquema de conexiones: las posiciones y la longitud de las líneas no representan la geografía ni las distancias reales. Las medidas cargadas para Salinas son aproximadas y están pendientes de comprobación en el lugar.</p>
       <div class="diagram-toolbar"><div class="map-legend"><span><i class="legend-line"></i> Camino habilitado</span><span><i class="legend-line closed"></i> No disponible</span><span><i class="legend-line route"></i> Ruta calculada</span></div><div class="zoom-controls"><button id="diagrama-alejar" type="button" class="secondary" aria-label="Alejar esquema">−</button><span id="diagrama-zoom" aria-live="polite">100 %</span><button id="diagrama-acercar" type="button" class="secondary" aria-label="Acercar esquema">+</button><button id="diagrama-restablecer" type="button" class="secondary">Restablecer vista</button></div></div>
       <div class="diagram-layout"><div id="diagrama-lienzo" class="diagram-viewport" tabindex="0" role="region" aria-label="Área desplazable del esquema de conexiones"></div><aside id="diagrama-detalle" class="diagram-details" aria-live="polite"></aside></div>
-      <div class="diagram-footer"><p id="diagrama-ruta-estado" role="status">Calcula un recorrido para resaltarlo en el esquema.</p><a href="#planificador">Ir al planificador →</a></div><p class="help">Las flechas indican el sentido del recorrido. Puedes desplazar el esquema hacia los lados, ampliar la vista y seleccionar lugares con el ratón o con Tab y Enter.</p>
+      <div class="diagram-footer"><p id="diagrama-ruta-estado" role="status">Calcula un recorrido para resaltarlo en el esquema.</p><a href="/recorridos">Ir al planificador →</a></div><p class="help">Las flechas indican el sentido del recorrido. Puedes desplazar el esquema hacia los lados, ampliar la vista y seleccionar lugares con el ratón o con Tab y Enter.</p>
     </section>
-    <section id="planificador" class="planner" aria-labelledby="planner-title">
+    <section data-paginas="recorridos" hidden id="planificador" class="planner" aria-labelledby="planner-title">
       <div><p class="eyebrow">04 / PLANIFICA TU RECORRIDO</p><h2 id="planner-title">Encuentra tu recorrido</h2><p>Elige dónde empezar y a dónde llegar. Compara el recorrido de menor distancia con el de menor tiempo a pie.</p><p class="help">Se consideran únicamente lugares activos y caminos habilitados, respetando sus sentidos. Los tiempos no incluyen la duración de las visitas.</p></div>
       <form id="ruta-form">
         <label for="origen">Punto de partida</label><select id="origen" name="origen" required><option value="">Selecciona un lugar</option></select>
@@ -94,12 +103,17 @@
       </form>
       <div id="resultado-ruta" class="route-output" role="status" aria-live="polite"><p>Registra al menos un lugar activo para consultar recorridos.</p></div>
     </section>
-    <section class="connection"><div><p class="eyebrow">ESTADO DEL PROYECTO</p><p id="estado" role="status">Conectando con C++…</p></div><button type="button" id="reintentar" class="secondary">Actualizar catálogo</button></section>
+    <p data-paginas="recorridos" hidden id="ruta-unity-estado" class="help" role="status" aria-live="polite">Busca un recorrido para mostrarlo en el mapa interactivo.</p>
+    <aside data-paginas="caminos" hidden class="storage-panel" aria-labelledby="titulo-archivo">
+      <div><p class="eyebrow">TU MAPA, CONSERVADO</p><h3 id="titulo-archivo">Guardar y recuperar</h3><p id="estado-guardado" role="status">Comprobando el guardado del mapa…</p><p class="help">Cada cambio se guarda en esta computadora. Al volver a abrir el programa recuperarás los lugares y caminos.</p></div>
+      <div class="form-actions"><button type="button" class="primary" id="guardar-mapa" disabled>Guardar mapa ahora</button><button type="button" class="secondary" id="cargar-mapa" disabled>Recargar archivo guardado</button></div>
+    </aside>
+    <section data-paginas="caminos esquema recorridos" hidden class="connection"><div><p class="eyebrow">ESTADO DEL PROYECTO</p><p id="estado" role="status">Conectando con C++…</p></div><button type="button" id="reintentar" class="secondary">Actualizar catálogo</button></section>
   </main>
   <dialog id="confirmacion" aria-labelledby="eliminar-titulo"><h2 id="eliminar-titulo">Confirmar eliminación</h2><p id="eliminar-texto"></p><div class="form-actions"><button id="cancelar-eliminar" class="secondary" type="button" autofocus>Cancelar</button><button id="confirmar-eliminar" class="primary danger-fill" type="button">Sí, eliminar</button></div></dialog>
-  <dialog id="foto-ampliada" class="photo-dialog" aria-labelledby="foto-titulo"><div class="photo-dialog-heading"><h2 id="foto-titulo">Fotografía de Salinas</h2><button type="button" class="secondary" id="cerrar-foto" autofocus>Cerrar fotografía</button></div><img id="foto-imagen" alt=""><p class="help">Fotografía compartida para este proyecto.</p></dialog>
+  <dialog id="foto-ampliada" class="photo-dialog" aria-labelledby="foto-titulo"><div class="photo-dialog-heading"><h2 id="foto-titulo">Fotografía de Salinas</h2><button type="button" class="secondary" id="cerrar-foto" aria-label="Cerrar fotografía" title="Cerrar fotografía" autofocus>×</button></div><img id="foto-imagen" alt=""></dialog>
   <dialog id="confirmacion-carga" aria-labelledby="carga-titulo"><h2 id="carga-titulo">Recargar el mapa</h2><p>Se validará el archivo guardado y se sustituirá el mapa que ves en pantalla. Las ediciones que aún no enviaste en los formularios se descartarán. Si el archivo tiene errores, conservarás el mapa actual.</p><div class="form-actions"><button id="cancelar-carga" class="secondary" type="button" autofocus>Cancelar carga</button><button id="confirmar-carga" class="primary" type="button">Sí, recargar archivo</button></div></dialog>
-  <footer><strong>Salinas</strong><span>Proyecto académico · Programación Avanzada · C++</span><span>Construido paso a paso.</span></footer>
+  <footer><strong>Visítanos</strong><span>Salinas · Guaranda · Bolívar · Ecuador</span></footer>
 </body>
 </html>
 

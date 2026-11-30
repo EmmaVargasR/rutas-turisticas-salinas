@@ -78,6 +78,15 @@ try {
   assert.ok(listo, 'El servidor de prueba no inició: ' + registro);
   assert.equal((await peticion('/api/mapa')).lugares.length, 0);
   assert.equal((await fetch(base + '/')).status, 200);
+  for(const pagina of ['conoce-salinas','explorar-salinas','lugares','caminos','esquema','recorridos']){
+    for(const final of ['', '/']){
+      const respuesta=await fetch(base+'/'+pagina+final);
+      assert.equal(respuesta.status,200,pagina+final);
+      assert.match(respuesta.headers.get('content-type'),/text\/html/);
+      assert.match(await respuesta.text(),/<base href="\/">/);
+    }
+  }
+  assert.equal((await fetch(base+'/pagina-inexistente')).status,404);
   await peticion('/api/lugares', 'POST', lugar(1, 'Prueba "Árbol" & <texto>'), 201);
   await peticion('/api/lugares', 'POST', lugar(2), 201);
   await peticion('/api/lugares', 'POST', lugar(3), 201);
