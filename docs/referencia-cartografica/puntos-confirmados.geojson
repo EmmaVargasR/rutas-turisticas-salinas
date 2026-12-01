@@ -6,8 +6,7 @@
       "properties": {
         "nombre": "Plaza central",
         "fuente": "https://maps.app.goo.gl/oVBsPqv7yW81YPQo7?g_st=ic",
-        "confirmacion": "Marcador aportado por el usuario",
-        "fecha": "2026-11-27"
+        "confirmacion": "Marcador aportado por el usuario"
       },
       "geometry": {
         "type": "Point",
@@ -22,8 +21,7 @@
       "properties": {
         "nombre": "Minas de Sal de Salinas",
         "fuente": "https://maps.app.goo.gl/ff4sP8AtEPk4MpFw7",
-        "confirmacion": "Lugar seleccionado en Google Maps",
-        "fecha": "2026-11-27"
+        "confirmacion": "Lugar seleccionado en Google Maps"
       },
       "geometry": {
         "type": "Point",

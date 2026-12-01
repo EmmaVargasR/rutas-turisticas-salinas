@@ -1,6 +1,6 @@
 # Consulta cartográfica de tres recorridos
 
-Fecha: 20 de noviembre de 2026. Google Maps, modo Caminar. Ninguna consulta confirma por sí sola el acceso actual. Actualización posterior: las estimaciones fueron aceptadas por el usuario e incorporadas a data/mapa.txt con notas de aproximación.
+Google Maps, modo Caminar. Ninguna consulta confirma por sí sola el acceso actual. Actualización posterior: las estimaciones fueron aceptadas por el usuario e incorporadas a data/mapa.txt con notas de aproximación.
 
 | Recorrido solicitado | Resultado observado | Propuesta para revisión | Limitación |
 |---|---|---|---|
@@ -25,4 +25,4 @@ Se rechazaron coincidencias de otras localidades llamadas Salinas y del parque d
 3. Medir el sendero completo desde Confites hasta el punto de las minas que se desea representar; distinguir la entrada del atractivo de las vertientes. Cronometrar ida y regreso.
 4. Revisar los valores antes de incorporarlos al mapa activo.
 
-El archivo propuesta-salinas.json distingue las tres conexiones aceptadas y cargadas de las otras pendientes. La aceptación para el proyecto no equivale a una validación de campo. Se eligieron 250 m / 6 min, 50 m / 2 min y 250 m / 8 min, con iguales pesos en ambos sentidos como simplificación académica. Respaldo previo: data/mapa-antes-estimaciones-2026-11-20.txt.
+El archivo propuesta-salinas.json distingue las tres conexiones aceptadas y cargadas de las otras pendientes. La aceptación para el proyecto no equivale a una validación de campo. Se eligieron 250 m / 6 min, 50 m / 2 min y 250 m / 8 min, con iguales pesos en ambos sentidos como simplificación académica. El respaldo previo se conserva localmente.

@@ -1,8 +1,6 @@
 {
-  "fecha": "2026-11-20",
   "aceptacion": "Estimaciones aceptadas por el usuario; no equivalen a validación de campo.",
   "simplificacion": "Tres caminos bidireccionales con iguales pesos en ambos sentidos.",
-  "respaldo": "data/mapa-antes-estimaciones-2026-11-20.txt",
   "mapa": {
     "lugares": [
       {
@@ -50,7 +48,7 @@
         "tiempo": 6,
         "bidireccional": true,
         "habilitado": true,
-        "nota": "APROXIMADO. Referencia: iglesia junto al entorno del parque. Google Maps: 240 m y 4 min hacia el museo (5 min de regreso). Se usan 250 m y 6 min con margen. Falta ajustar la entrada exacta del parque y comprobar el paso local. Consulta: 20/11/2026."
+        "nota": "APROXIMADO. Referencia: iglesia junto al entorno del parque. Google Maps: 240 m y 4 min hacia el museo (5 min de regreso). Se usan 250 m y 6 min con margen. Falta ajustar la entrada exacta del parque y comprobar el paso local."
       },
       {
         "id": 4,
@@ -60,7 +58,7 @@
         "tiempo": 2,
         "bidireccional": true,
         "habilitado": true,
-        "nota": "APROXIMADO. Google Maps: 52 m y 1 min a pie; redondeado a 50 m y 2 min con margen. Confirmar puertas y paso peatonal. Consulta: 20/11/2026."
+        "nota": "APROXIMADO. Google Maps: 52 m y 1 min a pie; redondeado a 50 m y 2 min con margen. Confirmar puertas y paso peatonal."
       },
       {
         "id": 5,
@@ -70,7 +68,7 @@
         "tiempo": 8,
         "bidireccional": true,
         "habilitado": true,
-        "nota": "APROXIMADO PROVISIONAL. Valor elegido: 250 m y 8 min, dentro de la hipótesis 200–300 m y 6–10 min. El sendero completo NO quedó medido en Google Maps; sus 51 m solo cubren una parte del acceso. Verificar escaleras, trazado y tiempos de ida/vuelta localmente. Consulta: 20/11/2026."
+        "nota": "APROXIMADO PROVISIONAL. Valor elegido: 250 m y 8 min, dentro de la hipótesis 200–300 m y 6–10 min. El sendero completo NO quedó medido en Google Maps; sus 51 m solo cubren una parte del acceso. Verificar escaleras, trazado y tiempos de ida/vuelta localmente."
       }
     ],
     "totalArcos": 6,

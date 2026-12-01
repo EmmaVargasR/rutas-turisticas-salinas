@@ -1,6 +1,6 @@
 # Referencias de Google Maps para corregir la distribución
 
-Revisadas el 27 de noviembre de 2026 en el navegador, tanto en mapa como en imagen satelital. Los enlaces cortos no se pudieron leer con el lector web; sí abrieron correctamente en Google Maps.
+Revisadas en el navegador, tanto en mapa como en imagen satelital. Los enlaces cortos no se pudieron leer con el lector web; sí abrieron correctamente en Google Maps.
 
 ## Fuentes aportadas por el usuario
 
@@ -23,9 +23,9 @@ Con el punto de la plaza confirmado, elaborar primero una vista superior del tra
 
 ## Plaza confirmada y vista superior de revisión
 
-El 27 de noviembre de 2026 el usuario aportó el marcador exacto de la plaza: https://maps.app.goo.gl/oVBsPqv7yW81YPQo7?g_st=ic . Se abrió en Google Maps y se verificaron las coordenadas del punto seleccionado: latitud -1.404804, longitud -79.0188418. Queda resuelta la solicitud anterior del marcador de la plaza.
+El usuario aportó el marcador exacto de la plaza: https://maps.app.goo.gl/oVBsPqv7yW81YPQo7?g_st=ic . Se abrió en Google Maps y se verificaron las coordenadas del punto seleccionado: latitud -1.404804, longitud -79.0188418. Queda resuelta la solicitud anterior del marcador de la plaza.
 
-Se preparó una vista superior de revisión, sin modificar Unity. Los puntos proceden de los enlaces Google Maps aportados por el usuario; las calles, edificios y cauces se obtuvieron de la API pública de OpenStreetMap: https://api.openstreetmap.org/api/0.6/map?bbox=-79.025,-1.4105,-79.0145,-1.4005 . Consulta del 27 de noviembre de 2026; atribución © OpenStreetMap y colaboradores, https://www.openstreetmap.org/copyright . No se extrajo cartografía de Google para usarla como base.
+Se preparó una vista superior de revisión, sin modificar Unity. Los puntos proceden de los enlaces Google Maps aportados por el usuario; las calles, edificios y cauces se obtuvieron de la API pública de OpenStreetMap: https://api.openstreetmap.org/api/0.6/map?bbox=-79.025,-1.4105,-79.0145,-1.4005 . Atribución © OpenStreetMap y colaboradores, https://www.openstreetmap.org/copyright . No se extrajo cartografía de Google para usarla como base.
 
 Archivos de referencia: referencia-cartografica/puntos-confirmados.geojson y referencia-cartografica/salinas-osm.geojson. La base contiene 66 vías, 193 contornos de edificios y 3 vías de agua. Algunas vías completas exceden el área consultada y se recortan visualmente al encuadre. La vista usa proyección Mercator, norte arriba y escala gráfica de 100 m. La separación geodésica entre los dos puntos es aproximadamente 343 m EN LÍNEA RECTA; no es una distancia a pie ni reemplaza los 550 m / 16 min de la muestra C++.
 

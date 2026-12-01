@@ -1,7 +1,7 @@
 # Salinas · Caminos por descubrir
 
 Proyecto de Programación Avanzada: interfaz web local y motor C++17.
-Entrega: 27 de noviembre de 2026. Calendario y alcance en [PLAN.md](PLAN.md).
+Plan y alcance en [PLAN.md](PLAN.md).
 
 Repositorio: [EmmaVargasR/rutas-turisticas-salinas](https://github.com/EmmaVargasR/rutas-turisticas-salinas). Descarga, respaldo de la idea anterior y guardado de cambios en [docs/GITHUB.md](docs/GITHUB.md).
 
@@ -194,7 +194,7 @@ node --test tests/diagrama.mjs
 
 Verifican distribución estable sin modificar datos, posiciones finitas, sentido inverso de caminos bidireccionales, cierres, lugares inactivos, referencias ausentes y limpieza de resaltados. Se comprobaron en el navegador selección de lugares y extremos, resultados distintos por criterio, rutas sin desplazamiento o inexistentes, flechas, zoom y teclado. Los ejemplos se ejecutaron con otro archivo y puerto, separados de data/mapa.txt. La captura docs/esquema-ruta.jpg utiliza esos datos ficticios de prueba.
 
-## Datos aproximados incorporados (20 de noviembre de 2026)
+## Datos aproximados incorporados
 
 | Camino | Metros | Minutos a pie |
 |---|---|---|

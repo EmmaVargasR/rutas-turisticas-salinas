@@ -1,8 +1,8 @@
 # Base cartográfica incorporada a Unity
 
-> Actualización del 28 de noviembre: se corrigieron dos segmentos visuales que cruzaban viviendas, se dividieron las intersecciones para la animación y se ajustaron los modelos que invadían el paso. La copia GeoJSON se conserva intacta. El empalme propuesto sigue pendiente de confirmación local. Ver [recorridos por las calles](UNITY_RECORRIDOS_CALLES.md). El relieve añadido es artístico, sin elevaciones medidas.
+> Actualización: se corrigieron dos segmentos visuales que cruzaban viviendas, se dividieron las intersecciones para la animación y se ajustaron los modelos que invadían el paso. La copia GeoJSON se conserva intacta. El empalme propuesto sigue pendiente de confirmación local. Ver [recorridos por las calles](UNITY_RECORRIDOS_CALLES.md). El relieve añadido es artístico, sin elevaciones medidas.
 
-27 de noviembre de 2026. Se sustituyó la distribución provisional de cuatro manzanas iguales por la cartografía aprobada en la vista superior. El origen es el marcador confirmado de la plaza (-1.404804, -79.0188418); X apunta al este y Z al norte. La conversión local emplea 0,04 unidades por metro y la corrección coseno de latitud para longitudes. El mapa es plano; no representa elevaciones reales.
+Se sustituyó la distribución provisional de cuatro manzanas iguales por la cartografía aprobada en la vista superior. El origen es el marcador confirmado de la plaza (-1.404804, -79.0188418); X apunta al este y Z al norte. La conversión local emplea 0,04 unidades por metro y la corrección coseno de latitud para longitudes. El mapa es plano; no representa elevaciones reales.
 
 ## Fuentes y alcance
 

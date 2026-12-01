@@ -1,7 +1,7 @@
 # Plan de desarrollo — Rutas turísticas de Salinas
 
-Entrega: 27 de noviembre de 2026. Disponibilidad: 2–3 horas al día.
-Meta: terminar funciones el 24, probar el 25 y preparar entrega el 26.
+Disponibilidad: 2–3 horas al día.
+Meta: terminar funciones, probar y preparar la entrega.
 
 ## Alcance acordado
 
@@ -10,24 +10,24 @@ C++ administra lugares, caminos, grafo, Dijkstra y archivos. JavaScript presenta
 Estructuras propias: arreglo dinámico y lista de adyacencia enlazada. Búsqueda de IDs lineal. Sin tabla hash, heap, BFS ni cuentas en esta primera versión.
 Biblioteca externa: cpp-httplib v0.28.0 (MIT), solamente para HTTP y archivos estáticos. Sus estructuras internas no forman parte de la implementación académica propia.
 
-## Calendario
+## Etapas de desarrollo
 
-| Fecha | Entregable verificable |
+| Etapa | Entregable verificable |
 |---|---|
-| 14 nov | Estructura de carpetas, página inicial y comunicación web–C++ funcionando. |
-| 15 nov | Arreglo dinámico propio: insertar, acceder, crecer y eliminar; pruebas. |
-| 16 nov | Lista enlazada propia de conexiones; pruebas de inserción y eliminación. |
-| 17 nov | Lugar, Camino, Vertice y Grafo; registrar, listar y buscar lugares. |
-| 18 nov | Editar y eliminar lugares; limpiar conexiones entrantes y salientes. |
-| 19 nov | Crear, editar y eliminar caminos; uno o ambos sentidos. |
-| 20 nov | API y formulario web de administración integrados con el grafo. |
-| 21 nov | Dijkstra por distancia y reconstrucción de ruta; comprobación manual. |
-| 22 nov | Dijkstra por tiempo y planificador web; totales de ambas magnitudes. |
-| 23 nov | Archivos: guardar, cargar y validar antes de reemplazar datos. |
-| 24 nov | Datos locales verificados, diagrama de conexiones y diseño responsive. |
-| 25 nov | Pruebas integrales, entradas incorrectas y revisión de memoria. |
-| 26 nov | Correcciones, README, ensayo y copia del entregable. |
-| 27 nov | Comprobación de arranque y entrega. |
+| 1 | Estructura de carpetas, página inicial y comunicación web–C++ funcionando. |
+| 2 | Arreglo dinámico propio: insertar, acceder, crecer y eliminar; pruebas. |
+| 3 | Lista enlazada propia de conexiones; pruebas de inserción y eliminación. |
+| 4 | Lugar, Camino, Vertice y Grafo; registrar, listar y buscar lugares. |
+| 5 | Editar y eliminar lugares; limpiar conexiones entrantes y salientes. |
+| 6 | Crear, editar y eliminar caminos; uno o ambos sentidos. |
+| 7 | API y formulario web de administración integrados con el grafo. |
+| 8 | Dijkstra por distancia y reconstrucción de ruta; comprobación manual. |
+| 9 | Dijkstra por tiempo y planificador web; totales de ambas magnitudes. |
+| 10 | Archivos: guardar, cargar y validar antes de reemplazar datos. |
+| 11 | Datos locales verificados, diagrama de conexiones y diseño responsive. |
+| 12 | Pruebas integrales, entradas incorrectas y revisión de memoria. |
+| 13 | Correcciones, README, ensayo y copia del entregable. |
+| 14 | Comprobación de arranque y entrega. |
 
 ## Reglas del modelo
 
@@ -65,7 +65,7 @@ Biblioteca externa: cpp-httplib v0.28.0 (MIT), solamente para HTTP y archivos es
 
 ## Avance
 
-- [x] Archivos iniciales y calendario.
+- [x] Archivos iniciales y etapas de desarrollo.
 - [x] Verificar compilación y comunicación local (GCC 14.2, HTTP 200, API y navegador).
 - [x] Arreglo dinamico propio y pruebas de crecimiento, indices y eliminacion.
 - [x] Lista enlazada propia y pruebas de busqueda, eliminacion y movimiento.
@@ -94,7 +94,7 @@ Unity queda como extra despues de completar y verificar la version principal.
 Compilacion, estructuras y grafo, API HTTP y flujo de formularios en navegador comprobados. Dijkstra, el planificador y la persistencia ya estan integrados. Los datos se conservan en archivos. Esquema visual completado. Siguiente bloque: datos locales y preparacion de entrega.
 
 
-## Verificacion de rutas (15 de noviembre)
+## Verificacion de rutas
 
 Rutas distintas por distancia y tiempo, sentidos, lugares inactivos, caminos cerrados, ausencia de ruta, origen igual al destino, errores de entrada y totales fuera del limite numerico comprobados. Comparacion independiente con enumeracion exhaustiva en doce grafos pequenos. Formularios y resultados comprobados en navegador. Datos ficticios retirados al finalizar.
 
@@ -109,12 +109,12 @@ Guardado automatico por modificacion, carga inicial, guardado y recarga manual c
 Modulo SVG sin dependencias externas. Seleccion de lugares y extremos, detalle, flechas direccionales, resaltado de la ruta devuelta por C++, estados inactivos/cerrados y zoom. Pruebas de representacion y navegador superadas. Datos ficticios aislados de los lugares reales. No se modifico el archivo del usuario para probar el dibujo.
 
 
-## Investigacion de datos locales (20 de noviembre)
+## Investigacion de datos locales
 
 Preparados docs/datos/DATOS_REALES_SALINAS.md y propuesta-salinas.json con 10 lugares documentados y 11 conexiones para revisar. Existencia documentada no equivale a trazados ni medidas verificados. Distancias y tiempos pendientes: null. El usuario confirmo que puede revisar recorridos y estimaciones. No se modifico data/mapa.txt. La validacion local y la revision final siguen pendientes.
 
 
-## Revisión final técnica (20 de noviembre de 2026)
+## Revisión final técnica
 
 Compilación, cuatro suites C++, API HTTP, cinco pruebas del diagrama y revisión de navegador completadas. Se agregaron notas persistentes a los caminos con lectura compatible de archivos versión 1. Datos iniciales: cinco lugares y tres caminos aproximados, aceptados para el proyecto. El circuito suma 550 m y 16 min; Laguna conserva su contenido original y permanece sin conexión. Guía: docs/ENTREGA.md. Resultados y límites: docs/REVISION_FINAL.md. La verificación de campo y el ensayo del alumno permanecen pendientes.
 
@@ -122,10 +122,10 @@ Compilación, cuatro suites C++, API HTTP, cinco pruebas del diagrama y revisió
 
 El usuario eligió añadir una animación del resultado calculado por C++. Primera etapa preparada en unity/SalinasRecorrido con copia JSON real del circuito. No conectada aún a la web. La prueba del editor quedó pendiente porque Unity solicita activar la licencia desde Hub. Pasos en unity/README.md y script preparar-unity.ps1.
 
-## Fotografías de Salinas (24 de noviembre de 2026)
+## Fotografías de Salinas
 
 Portada panorámica y galería con las cinco imágenes compartidas por el usuario. Ampliación con diálogo, navegación de teclado, carga diferida y revisión de escritorio/móvil completadas. El planificador conserva sus datos y resultados. Evidencia en docs/FOTOGRAFIAS.md. Cambio guardado como un nuevo hito de desarrollo. Unity sigue en espera.
 
-## Acabado de Unity (24 de noviembre de 2026)
+## Acabado de Unity
 
 La apertura desde Hub permitió comprobar la escena con la licencia Personal del usuario. Se mejoraron paisaje, edificios, visitante, cámara, etiquetas, panel y progreso. Reproducción, pausa, continuación, llegada y reinicio comprobados en el editor. Referencias de escena verificadas. Falta configurar la exportación e integrar la animación con la web. Evidencia: docs/UNITY_ACABADO.md.

@@ -1,6 +1,6 @@
 # Diseño inspirado en Salinas Yuyay
 
-Referencia revisada visualmente el 29 de noviembre de 2026: https://salinasyuyay.com.ec/.
+Referencia revisada visualmente: https://salinasyuyay.com.ec/.
 
 Se adaptaron los fondos crema, títulos en Cormorant Garamond, texto en Work Sans, acentos terracota, bordes rectos y composición editorial. La portada combina una columna de texto con una fotografía amplia y una transición clara; la galería presenta una fotografía principal y tres tarjetas. Formularios, resultados, botones, estados y marco del visor comparten la nueva paleta. Se conserva la identidad del proyecto y las fotografías aportadas por la usuaria.
 

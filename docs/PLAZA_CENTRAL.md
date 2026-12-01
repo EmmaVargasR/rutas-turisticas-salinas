@@ -1,6 +1,6 @@
 # Revisión de la plaza central
 
-24 de noviembre de 2026. Alcance: solo la plaza central de la maqueta Unity.
+Alcance: solo la plaza central de la maqueta Unity.
 
 ## Referencias
 
@@ -10,7 +10,7 @@ Tres fotografías aportadas por el usuario: vista de la iglesia y el pavimento; 
 
 Se retiró la fuente y la base circular. Se incorporaron una plataforma rectangular, juntas del adoquinado y franjas diagonales rojizas, tres bancas oscuras, dos farolas curvas, un escenario con cubierta curva y letras SALINAS de colores. Las letras son una simplificación cromática: no reproducen los collages de la fotografía.
 
-Las proporciones y la distribución son ilustrativas y requieren revisión del usuario; no se han medido sobre un plano. Se añadieron la iglesia, una interpretación del edificio parroquial con balcones y dos fachadas de colores, basadas en las fotos aportadas. La iglesia utiliza la apariencia clara de la tercera foto; la primera muestra una coloración diferente. No se conoce la fecha exacta de cada imagen. Los demás puntos del recorrido conservan sus modelos anteriores.
+Las proporciones y la distribución son ilustrativas y requieren revisión del usuario; no se han medido sobre un plano. Se añadieron la iglesia, una interpretación del edificio parroquial con balcones y dos fachadas de colores, basadas en las fotos aportadas. La iglesia utiliza la apariencia clara de la tercera foto; la primera muestra una coloración diferente. Los demás puntos del recorrido conservan sus modelos anteriores.
 
 Con la animación detenida, **Acercar plaza** permite inspeccionar el modelo y **Ver recorrido** restaura la cámara general. Al reproducir se recupera la vista general para seguir al visitante.
 

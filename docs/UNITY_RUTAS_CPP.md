@@ -46,7 +46,7 @@ No se modificaron los lugares, caminos ni medidas reales para realizar las consu
 
 ## Resultado de esta entrega
 
-Exportación completada con Unity 6000.6.4f1: `Succeeded`, cero errores y cero avisos; informe UTC `2026-11-29T05:34:34.2223858Z`. Los cuatro archivos principales suman 7.084.361 bytes (6,76 MiB). Se verificaron sus formatos, compresión, el complemento de retorno y la igualdad de los archivos servidos por C++ con los originales. Se actualizó `build/salinas-unity-web.zip`.
+Exportación completada con Unity 6000.6.4f1: `Succeeded`, cero errores y cero avisos. Los cuatro archivos principales suman 7.084.361 bytes (6,76 MiB). Se verificaron sus formatos, compresión, el complemento de retorno y la igualdad de los archivos servidos por C++ con los originales. Se actualizó `build/salinas-unity-web.zip`.
 
 Pasaron las cinco pruebas del transporte, las tres de la plantilla y las cinco del diagrama. La suite HTTP de C++ pasó al repetirla: la primera ejecución encontró un fallo al reemplazar un archivo temporal de sus datos ficticios, sin cambios en el motor C++ durante esta etapa. La revisión visual de la conexión sigue pendiente por la interrupción del control del navegador.
 
@@ -60,4 +60,4 @@ Se detectó `runInBackground: 0` y se corrigió el exportador para activar `Play
 
 Después de regenerar la exportación se recargó la web y se buscó Plaza → Minas desde el formulario. Sin tocar el canvas, Unity inició y completó el recorrido: «Llegaste a Minas de Sal», 550 m, 16,0 min y 100 %. Al reproducirlo de nuevo se observaron 10 m, 0,2 min y 1 % en Plaza → Museo; después 395 m, 11,0 min y 69 % en Confites → Minas, y finalmente la llegada al 100 %. Queda comprobado el flujo formulario → C++ → Unity, el arranque automático y el avance entre tramos en el navegador integrado de ChatGPT. Esta revisión no cubre todavía móviles ni toda la lista de casos adicionales anterior.
 
-Exportación corregida: `Succeeded`, cero errores y avisos, informe UTC `2026-11-29T20:36:00.2233917Z`.
+Exportación corregida: `Succeeded`, cero errores y avisos.

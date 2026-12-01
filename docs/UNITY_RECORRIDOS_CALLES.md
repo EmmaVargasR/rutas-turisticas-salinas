@@ -1,4 +1,4 @@
-# Recorridos por las calles: 28 de noviembre de 2026
+# Recorridos por las calles
 
 La usuaria observó que el visitante atravesaba casas. Se encontraron segmentos de la referencia OSM que desviaban Los Panzaleos y el camino a las minas hasta un nodo junto a la plaza y regresaban al sur, cruzando varias huellas de edificios. La consulta de la vía pública 98683053 y del historial del nodo 1351891455 confirmó que esas coordenadas también están en la fuente; no se atribuye el problema a una modificación reciente ni se consideran correctas por ese motivo.
 

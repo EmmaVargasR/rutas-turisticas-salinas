@@ -1,6 +1,6 @@
 # Datos turísticos de Salinas: investigación y validación local
 
-Consulta: 20 de noviembre de 2026. Ámbito: Salinas de Guaranda, Bolívar, Ecuador. Modo del proyecto: a pie.
+Ámbito: Salinas de Guaranda, Bolívar, Ecuador. Modo del proyecto: a pie.
 
 Estado: catálogo documentado y conexiones propuestas para revisar. Se consultaron tres recorridos en Google Maps; los resultados, sustituciones de referencia y limitaciones están en [MEDICIONES_MAPA.md](MEDICIONES_MAPA.md). El usuario aceptó las estimaciones y se incorporaron tres conexiones como aproximadas. La validación de campo sigue pendiente. El lugar original se conservó y se guardó una copia previa del mapa.
 
@@ -46,7 +46,7 @@ Si una conexión pasa por otro vértice ya registrado, representarla con sus tra
 ## Cómo completar las medidas
 
 1. Confirmar la entrada exacta de cada lugar y la ruta caminable entre extremos.
-2. Medir la longitud del recorrido sobre calles o senderos, mediante una traza GPS, una herramienta cartográfica o medición local. Anotar herramienta, fecha y trazado.
+2. Medir la longitud del recorrido sobre calles o senderos, mediante una traza GPS, una herramienta cartográfica o medición local. Anotar herramienta y trazado.
 3. Registrar el tiempo caminando, sin paradas de visita. Si es aproximado, identificarlo como estimación local.
 4. Si solo se dispone de distancia, puede calcularse un tiempo académico provisional: minutos = metros / 50. Esto supone 3 km/h, una hipótesis elegida para el modelo; no es una velocidad medida en Salinas. No usarla para justificar la distancia ni omitir los efectos de pendiente o terreno.
 5. Confirmar el regreso. El modelo actual asigna iguales pesos a ambos sentidos de un camino bidireccional: si hay diferencias importantes por pendiente, documentarlas antes de decidir si usar una estimación común o ampliar el modelo.
@@ -54,7 +54,7 @@ Si una conexión pasa por otro vértice ya registrado, representarla con sus tra
 
 Formato para responder:
 
-`Parque → Museo | ruta/calles: ... | ... metros (medidos o estimados) | ... minutos a pie | regreso: ... | fecha/fuente: ...`
+`Parque → Museo | ruta/calles: ... | ... metros (medidos o estimados) | ... minutos a pie | regreso: ... | fuente: ...`
 
 ## Datos que no se deben interpretar como pesos
 

@@ -2,7 +2,6 @@
 
 > Estado actual de los controles: se retiró **Vista 3D** por petición de la usuaria. **Desde arriba** ocupa todo el espacio de ese control y conserva el resaltado cuando está activo. **Vista inicial** vuelve al encuadre general en 3D. Las secciones siguientes también documentan etapas anteriores.
 
-28 de noviembre de 2026.
 
 - El encabezado conserva **SALINAS DE GUARANDA** y elimina «Caminos por descubrir».
 - Se separan **Desde arriba** y **Vista 3D**, con un estilo oscuro para la vista activa. Se mantienen la zona explorada y el tamaño visible al cambiar de orientación. También están disponibles al inspeccionar la plaza.

@@ -66,7 +66,7 @@ for(const f of geo.features){const p=f.properties;
  }
 }
 const lugares=[{id:2,nombre:'Plaza central',punto:xy(origen),fuente:'Marcador del usuario en Google Maps'},
- {id:4,nombre:'Salinas Yuyay',punto:museo,fuente:'Resultado Salinas Yuyay en Google Maps; consulta 2026-11-27'},
+ {id:4,nombre:'Salinas Yuyay',punto:museo,fuente:'Resultado Salinas Yuyay en Google Maps'},
  {id:5,nombre:'Confites',punto:xy([-79.0195311,-1.4060846]),fuente:'OpenStreetMap nodo 1884462426'},
  {id:6,nombre:'Minas de sal',punto:xy([-79.0201337,-1.407602]),fuente:'Marcador Minas de Sal de Salinas en Google Maps'}];
 // Las intersecciones geométricas deben ser nodos; una vía puede cruzar otra
@@ -129,7 +129,7 @@ for(const r of rutas){
 }
 for(const a of accesos.values())for(let i=1;i<a.puntos.length;i++)
  cinta('accesos_aproximados',a.puntos[i-1],a.puntos[i],.065,.031);
-const datos={origenLat:origen[1],origenLon:origen[0],unidadesPorMetro:factor,minimo:min,maximo:max,iglesia,zonaFachadas,lugares,rutas,viviendas,accesos:[...accesos.values()],ajustesVisuales:redVisual.ajustes,mallas:Object.values(mallas),atribucion:'© OpenStreetMap y colaboradores · Puntos: Google Maps · Empalme visual aproximado · 28 nov 2026'};
+const datos={origenLat:origen[1],origenLon:origen[0],unidadesPorMetro:factor,minimo:min,maximo:max,iglesia,zonaFachadas,lugares,rutas,viviendas,accesos:[...accesos.values()],ajustesVisuales:redVisual.ajustes,mallas:Object.values(mallas),atribucion:'© OpenStreetMap y colaboradores · Puntos: Google Maps · Empalme visual aproximado'};
 for(const m of datos.mallas){if(m.vertices.length>65000)throw Error('Malla demasiado grande');if(m.vertices.some(p=>!Number.isFinite(p.x+p.y+p.z)))throw Error('Coordenada inválida');}
 const d=Math.hypot(lugares[3].punto.x,lugares[3].punto.z)/factor;if(Math.abs(d-343)>2)throw Error('Escala incorrecta');
 fs.writeFileSync('unity/SalinasRecorrido/Assets/Resources/cartografia-salinas.json',JSON.stringify(datos));

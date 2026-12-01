@@ -2,13 +2,13 @@
 
 Repositorio: [EmmaVargasR/rutas-turisticas-salinas](https://github.com/EmmaVargasR/rutas-turisticas-salinas).
 
-La versión anterior se llamaba Salinas-Viva y correspondía a otra idea basada en Unity. Se conservó su historial y una rama con el estado anterior: [codex/respaldo-salinas-viva-2026-11-23](https://github.com/EmmaVargasR/rutas-turisticas-salinas/tree/codex/respaldo-salinas-viva-2026-11-23). La rama principal contiene el sistema actual con motor C++ y web local.
+La versión anterior se llamaba Salinas-Viva y correspondía a otra idea basada en Unity. Se conservó su historial y una rama con el estado anterior. La rama principal contiene el sistema actual con motor C++ y web local.
 
 ## Historial por etapas
 
-El 24 de noviembre de 2026 se reorganizó la subida inicial en commits por componentes: estructuras, grafo, Dijkstra, persistencia, API, interfaz, datos y documentación. Son hitos reconstruidos a partir de la versión existente; no representan las fechas originales de implementación. Cada mensaje incluye esta aclaración y mantiene la fecha real de la reorganización.
+Se reorganizó la subida inicial en commits por componentes: estructuras, grafo, Dijkstra, persistencia, API, interfaz, datos y documentación. Son hitos reconstruidos a partir de la versión existente y no constituyen un registro cronológico del desarrollo. Cada mensaje incluye esta aclaración.
 
-La subida anterior completa permanece en [codex/respaldo-antes-reorganizar-2026-11-24](https://github.com/EmmaVargasR/rutas-turisticas-salinas/tree/codex/respaldo-antes-reorganizar-2026-11-24). Esta organización permite revisar las partes del código, pero no sustituye el registro del desarrollo a medida que ocurre. Los cambios siguientes deben guardarse con commits cuando se implementen y comprueben.
+La subida anterior completa permanece en una rama de respaldo. Esta organización permite revisar las partes del código, pero no sustituye el registro del desarrollo a medida que ocurre. Los cambios siguientes deben guardarse con commits cuando se implementen y comprueben.
 
 ## Descargar en otra computadora
 

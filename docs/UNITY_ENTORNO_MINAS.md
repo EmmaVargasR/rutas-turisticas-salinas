@@ -1,6 +1,6 @@
 # Montañas y árboles alrededor de las minas
 
-Ampliación del 28 de noviembre de 2026 a partir de las fotografías aportadas por la usuaria. Se incorporan un peñón al oeste, laderas al norte, una loma oriental y ondulaciones bajas al sur, junto con grupos dispersos de árboles altos y coníferas. En la cara sur del peñón se resaltan zonas de roca expuesta.
+Ampliación a partir de las fotografías aportadas por la usuaria. Se incorporan un peñón al oeste, laderas al norte, una loma oriental y ondulaciones bajas al sur, junto con grupos dispersos de árboles altos y coníferas. En la cara sur del peñón se resaltan zonas de roca expuesta.
 
 Las montañas forman parte de la malla continua del paisaje. Sus alturas disminuyen cerca de calles, senderos, río, edificios y trazados de la animación. Se conserva la reserva plana de las minas para no cubrir las pozas ni su entrada. Los árboles se colocan sobre la misma superficie del terreno y se descartan cerca de las áreas protegidas.
 

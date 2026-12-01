@@ -6,7 +6,7 @@ Con Unity 6000.6.4f1 y su módulo **Web Build Support**, detener Play y usar **S
 
 El resultado se guarda en `build/unity-web`, fuera de las fuentes de la página y dentro del directorio ignorado por Git. El resultado de la compilación, tamaño y duración quedan en `build/unity-web-informe.json`. No publicar una carpeta de compilación incompleta: comprobar que el informe indique `Succeeded`.
 
-También se puede ejecutar `./unity/tools/solicitar-exportacion.ps1` desde la raíz. Deja una solicitud local en `build/unity-web.solicitud` que el editor consume una sola vez cuando termina de actualizar scripts y está fuera de Play. Mantener el editor abierto y visible para que procese la actualización; el informe debe cambiar de fecha al terminar.
+También se puede ejecutar `./unity/tools/solicitar-exportacion.ps1` desde la raíz. Deja una solicitud local en `build/unity-web.solicitud` que el editor consume una sola vez cuando termina de actualizar scripts y está fuera de Play. Mantener el editor abierto y visible para que procese la actualización; el informe debe indicar el resultado de la nueva exportación.
 
 ## Probar localmente
 
@@ -24,7 +24,7 @@ El archivo HTML debe servirse por HTTP; no basta con abrirlo mediante doble clic
 
 - `Assets/link.xml` conserva los componentes que `GameObject.CreatePrimitive` añade al generar el paisaje: MeshFilter, MeshRenderer, BoxCollider, SphereCollider, CapsuleCollider y MeshCollider. Sin estas referencias, la eliminación de código no utilizado podía retirar los tipos de colisión y producir errores al cargar en navegador, aunque las figuras se vieran. La vista continúa retirando los colliders después de crear las figuras porque la exploración utiliza selección por pantalla.
 
-Comprobación del 30 de noviembre de 2026: exportación `Succeeded` a las 22:06:01 UTC, sin errores ni avisos de compilación; archivos Web verificados y ZIP actualizado. En una pestaña nueva del navegador, Parque → Minas recibió el recorrido de C++, terminó en 550 m, 16 min aproximados y 100 %, y no se registraron errores de consola durante la carga ni al llegar. La descarga verificada fue de 6,78 MiB.
+Comprobación: exportación `Succeeded`, sin errores ni avisos de compilación; archivos Web verificados y ZIP actualizado. En una pestaña nueva del navegador, Parque → Minas recibió el recorrido de C++, terminó en 550 m, 16 min aproximados y 100 %, y no se registraron errores de consola durante la carga ni al llegar. La descarga verificada fue de 6,78 MiB.
 
 - Plantilla propia **Salinas**, con canvas que ocupa la ventana, indicador de carga y mensaje de reintento.
 - Compresión Gzip y descompresión de respaldo, para poder probar archivos `.unityweb` sin configurar cabeceras de compresión en el servidor C++.
@@ -41,12 +41,12 @@ Al abrirse de forma independiente, la exportación conserva el ejemplo Plaza cen
 
 Comprobar en navegador la carga, los colores y materiales, la cámara superior, Vista inicial, las fichas y la reproducción, pausa, reinicio y llegada. Revisar también el tamaño de la ventana. La confirmación de funcionamiento en móvil requiere una prueba independiente en dispositivo real.
 
-## Resultado de la revisión del 28 de noviembre de 2026
+## Resultado de la revisión
 
-- Exportación final: `Succeeded`, Unity 6000.6.4f1, cero errores y cero avisos. El informe tiene fecha UTC `2026-11-29T04:53:50.9744505Z`.
+- Exportación final: `Succeeded`, Unity 6000.6.4f1, cero errores y cero avisos.
 - Cuatro archivos principales verificados: 7.081.129 bytes (6,75 MiB). Se comprobaron Gzip, cabecera WebAssembly, formato de datos Unity y sintaxis de los scripts.
 - En Edge de Windows se observó la carga real del paisaje, materiales, árboles y edificios, cambio a vista superior y vuelta a Vista inicial, selección de Minas y acercamiento a su acceso. El recorrido llegó a 550 m y 16 min aproximados.
-- La revisión visual del último ajuste quedó pendiente inicialmente por un fallo del control de ventanas. Se completó el 29 de noviembre: texto completo en ventanas de 1494 y 748 píxeles; pausa estable en 275 m, 7,0 min y 44 %; Reiniciar devuelve 0 m, 0,0 min y 0 % sin reproducir automáticamente. En la ventana estrecha se pausó de nuevo en 493 m y 89 % y se reanudó desde ese punto hasta llegar a 550 m, 16,0 min y 100 %. No se probó en un teléfono real.
+- La revisión visual del último ajuste quedó pendiente inicialmente por un fallo del control de ventanas. Se completó: texto completo en ventanas de 1494 y 748 píxeles; pausa estable en 275 m, 7,0 min y 44 %; Reiniciar devuelve 0 m, 0,0 min y 0 % sin reproducir automáticamente. En la ventana estrecha se pausó de nuevo en 493 m y 89 % y se reanudó desde ese punto hasta llegar a 550 m, 16,0 min y 100 %. No se probó en un teléfono real.
 - Vista previa local: `http://127.0.0.1:8081/`. El servidor debe mantenerse en ejecución.
 - Copia transportable: `build/salinas-unity-web.zip`. Extraer la carpeta completa y servirla por HTTP. No contiene el proyecto Unity ni sus cachés; los archivos generados siguen excluidos de Git y deben regenerarse después de descargar las fuentes.
 
@@ -60,6 +60,6 @@ La sección **Explorar Salinas** carga el visor al pulsar **Cargar mapa interact
 
 La conexión nueva envía las rutas del planificador al visor. Sus pruebas automatizadas y la comprobación visual completada se documentan en [UNITY_RUTAS_CPP.md](UNITY_RUTAS_CPP.md).
 
-Revisión de integración del 29 de noviembre: se observó en Edge la carga dentro de la página y el cierre con retorno a la portada. La ampliación se ofrece mediante otra pestaña; el cambio dinámico a pantalla completa se retiró tras detectar un lienzo vacío en Edge. Captura del visor integrado: [unity-web-integrado.jpg](unity-web-integrado.jpg).
+Revisión de integración: se observó en Edge la carga dentro de la página y el cierre con retorno a la portada. La ampliación se ofrece mediante otra pestaña; el cambio dinámico a pantalla completa se retiró tras detectar un lienzo vacío en Edge. Captura del visor integrado: [unity-web-integrado.jpg](unity-web-integrado.jpg).
 
 Compilación C++ correcta y comprobación HTTP de los cuatro archivos exportados (comparación SHA-256 con los originales, tipos MIME, redirección al acceso con barra final y 404 para archivo ausente). Pasaron `node tests/api.mjs` y las cinco pruebas de `node tests/diagrama.mjs` sin modificar el mapa real del usuario.

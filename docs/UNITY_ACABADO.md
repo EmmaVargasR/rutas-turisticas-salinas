@@ -1,6 +1,6 @@
 # Acabado de la animación Unity
 
-Comprobado el 24 de noviembre de 2026 en Unity 6000.6.4f1 abierto desde Hub por el usuario. La licencia Personal sí permite abrir y ejecutar el proyecto; el resultado anterior del arranque por lotes no representaba su estado en Hub.
+Comprobado en Unity 6000.6.4f1 abierto desde Hub por el usuario. La licencia Personal sí permite abrir y ejecutar el proyecto; el resultado anterior del arranque por lotes no representaba su estado en Hub.
 
 > Corrección posterior: la fuente no existe en la plaza central y fue retirada. La revisión basada en fotos del usuario está descrita en [PLAZA_CENTRAL.md](PLAZA_CENTRAL.md). Las capturas de este documento corresponden al acabado anterior.
 

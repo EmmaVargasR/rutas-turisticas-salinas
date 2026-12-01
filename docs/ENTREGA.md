@@ -1,6 +1,6 @@
 # Entrega y exposición del proyecto
 
-Salinas · Caminos por descubrir. Guía actualizada el 30 de noviembre de 2026.
+Salinas · Caminos por descubrir. Guía de entrega.
 
 ## Abrir la aplicación
 

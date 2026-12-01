@@ -23,7 +23,7 @@ Los valores de llegada proceden del JSON de ejemplo: plaza → museo, 250 m / 6 
 
 Esta etapa funciona en el editor. La exportación Web y la conexión en vivo con C++ siguen pendientes.
 
-## Comprobaciones realizadas el 27 de noviembre de 2026
+## Comprobaciones realizadas
 
 - Selección de los cuatro lugares desde etiquetas y botones de ficha; selección desde la lista del recorrido.
 - Acercamiento a plaza, museo y minas; zoom alrededor del puntero y desplazamiento con arrastre.

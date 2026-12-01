@@ -1,6 +1,6 @@
 # Fotografías de Salinas
 
-Imágenes proporcionadas por el usuario el 24 de noviembre de 2026 para la presentación del proyecto. Los archivos se copiaron sin modificar sus píxeles; el navegador adapta su encuadre a cada pantalla y permite abrirlos completos.
+Imágenes proporcionadas por el usuario para la presentación del proyecto. Los archivos se copiaron sin modificar sus píxeles; el navegador adapta su encuadre a cada pantalla y permite abrirlos completos.
 
 | Archivo | Imagen compartida | Uso |
 |---|---|---|

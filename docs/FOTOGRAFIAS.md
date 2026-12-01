@@ -1,6 +1,6 @@
 # Portada y galería de Salinas
 
-Cambio implementado y comprobado el 24 de noviembre de 2026.
+Cambio implementado y comprobado.
 
 ## Presentación
 

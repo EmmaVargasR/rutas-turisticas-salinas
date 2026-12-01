@@ -32,7 +32,7 @@ La roca y el suelo utilizan un material procedural con variaciones de grano y ve
 
 La regeneración comprobó que puntos turísticos, seis trazados, calles, senderos, agua y riberas coinciden exactamente con la versión anterior. Pasaron los validadores de cartografía y viviendas. Los edificios genéricos siguen excluidos de los sectores de la iglesia y del museo para evitar superposiciones.
 
-## Revisión en Unity: 28 de noviembre de 2026
+## Revisión en Unity
 
 Se ejecutó la escena en Unity 6000.6.4f1 y se inspeccionaron el mapa general, el encuadre de los farallones y las viviendas con zoom. El botón de paisaje funciona también como **Peñones** en ventana estrecha. La vista 3D queda debajo de los controles para evitar que tapen las cimas.
 
@@ -40,7 +40,7 @@ La animación completó el recorrido con 550 m / 16 min aproximados / 100 % al a
 
 Capturas reales: [farallones y centro](unity-farallones-y-viviendas.jpg) y [viviendas renovadas](unity-viviendas-renovadas.jpg).
 
-## Ampliación del relieve y bosque: 28 de noviembre de 2026
+## Ampliación del relieve y bosque
 
 Las dos nuevas fotografías de la iglesia guían un bosque más denso, con árboles altos de copas separadas inspirados en eucaliptos. Se añadieron zonas de arbolado detrás de la iglesia, en ambos extremos de los farallones y sobre las lomas de fondo. La distribución es reproducible y descarta los candidatos cercanos a caminos y edificios.
 

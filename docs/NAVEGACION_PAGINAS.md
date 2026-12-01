@@ -16,7 +16,7 @@ La portada y la galería pertenecen a Conoce Salinas. Lugares presenta un catál
 
 Al calcular una ruta disponible se abre Explorar Salinas y se carga Unity. Al salir de esa página se retira el iframe para liberar recursos, conservando el último resultado. Volver al mapa permite cargarlo de nuevo. Desde el resultado se puede abrir el esquema o la representación interactiva. Seleccionar un extremo desde el esquema abre Recorridos.
 
-Revisión del 29 de noviembre de 2026: se probaron los seis enlaces, los títulos y contenidos visibles, Atrás/Adelante, recarga de Recorridos y acceso directo a `/caminos/`. Museo → Confites abrió la página de exploración y Unity llegó a 50 m, 2 min y 100 %. El resultado se conservó al regresar a Recorridos y al abrir el esquema. No se alteraron los datos turísticos para estas comprobaciones.
+Revisión de navegación: se probaron los seis enlaces, los títulos y contenidos visibles, Atrás/Adelante, recarga de Recorridos y acceso directo a `/caminos/`. Museo → Confites abrió la página de exploración y Unity llegó a 50 m, 2 min y 100 %. El resultado se conservó al regresar a Recorridos y al abrir el esquema. No se alteraron los datos turísticos para estas comprobaciones.
 
 Validación: `node tests/paginas.mjs` (3 pruebas), las 13 pruebas de diagrama y comunicación con Unity y `node tests/api.mjs` (incluye las seis páginas con y sin barra final, recursos base y 404 para una página inexistente). La aplicación se recompiló con el servidor actualizado.
 

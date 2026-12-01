@@ -7,7 +7,7 @@ L 5 1 "Fábrica de Confites El Salinerito" "Emprendimiento de elaboración de ch
 L 6 1 "Minas de Sal / Vertientes de Agua Sal" "Vertientes saladas vinculadas a la historia y producción tradicional de sal." "Histórico"
 L 3 1 "Mirador El Gavilán" "Un lugar para contemplar el mar de nubes y los colores del atardecer sobre las montañas." "Natural"
 CAMINOS 3
-C 3 2 4 250 6 1 1 "APROXIMADO. Referencia: iglesia junto al entorno del parque. Google Maps: 240 m y 4 min hacia el museo (5 min de regreso). Se usan 250 m y 6 min con margen. Falta ajustar la entrada exacta del parque y comprobar el paso local. Consulta: 20/11/2026."
-C 4 4 5 50 2 1 1 "APROXIMADO. Google Maps: 52 m y 1 min a pie; redondeado a 50 m y 2 min con margen. Confirmar puertas y paso peatonal. Consulta: 20/11/2026."
-C 5 5 6 250 8 1 1 "APROXIMADO PROVISIONAL. Valor elegido: 250 m y 8 min, dentro de la hipótesis 200–300 m y 6–10 min. El sendero completo NO quedó medido en Google Maps; sus 51 m solo cubren una parte del acceso. Verificar escaleras, trazado y tiempos de ida/vuelta localmente. Consulta: 20/11/2026."
+C 3 2 4 250 6 1 1 "APROXIMADO. Referencia: iglesia junto al entorno del parque. Google Maps: 240 m y 4 min hacia el museo (5 min de regreso). Se usan 250 m y 6 min con margen. Falta ajustar la entrada exacta del parque y comprobar el paso local."
+C 4 4 5 50 2 1 1 "APROXIMADO. Google Maps: 52 m y 1 min a pie; redondeado a 50 m y 2 min con margen. Confirmar puertas y paso peatonal."
+C 5 5 6 250 8 1 1 "APROXIMADO PROVISIONAL. Valor elegido: 250 m y 8 min, dentro de la hipótesis 200–300 m y 6–10 min. El sendero completo NO quedó medido en Google Maps; sus 51 m solo cubren una parte del acceso. Verificar escaleras, trazado y tiempos de ida/vuelta localmente."
 FIN

@@ -6,13 +6,13 @@ La versión para navegador ya se generó y se probó en Edge, incluidos texto, p
 
 Los controles de cámara ofrecen **Desde arriba**, resaltado cuando está activo, y **Vista inicial**, que recupera el encuadre general en 3D. Se eliminó el botón adicional **Vista 3D**. El cambio a vista superior conserva la zona explorada y el acercamiento. El encabezado muestra únicamente **SALINAS DE GUARANDA**; los créditos cartográficos permanecen al pie. La barra de progreso usa nombres cortos para mejorar la lectura. La vista del mapa aprovecha más altura en ventanas estrechas.
 
-> Actualización del 27 de noviembre: la escena usa la base cartográfica aprobada (calles, cauces y huellas OSM) y los puntos confirmados en Google Maps. Las cuatro manzanas regulares y el río manual de etapas anteriores se sustituyeron. Ver [UNITY_CARTOGRAFIA.md](../docs/UNITY_CARTOGRAFIA.md). Las secciones históricas siguientes describen también etapas anteriores.
+> Actualización: la escena usa la base cartográfica aprobada (calles, cauces y huellas OSM) y los puntos confirmados en Google Maps. Las cuatro manzanas regulares y el río manual de etapas anteriores se sustituyeron. Ver [UNITY_CARTOGRAFIA.md](../docs/UNITY_CARTOGRAFIA.md). Las secciones históricas siguientes describen también etapas anteriores.
 
 ## Estado real
 
 Las 161 edificaciones cartográficas tienen fachadas orientadas hacia fuera, ventanas, puertas y cubiertas variadas. Se añadieron los farallones rocosos y vegetación detrás del centro, inspirados en las fotos. El botón **Ver farallones** (o **Peñones** en ventana estrecha) abre la vista del paisaje. Ver [viviendas y farallones](../docs/UNITY_VIVIENDAS_Y_FARALLONES.md).
 
-La última ampliación añade laderas continuas, lomas de fondo y 363 árboles alrededor de los farallones; se revisó en ejecución el 28 de noviembre. También se corrigió el recorrido para seguir la red de calles sin cruzar viviendas, museo, choza o fachadas. Un empalme y los accesos a los lugares siguen siendo ilustrativos y requieren revisión local. Ver [corrección de recorridos](../docs/UNITY_RECORRIDOS_CALLES.md).
+La última ampliación añade laderas continuas, lomas de fondo y 363 árboles alrededor de los farallones; se revisó en ejecución. También se corrigió el recorrido para seguir la red de calles sin cruzar viviendas, museo, choza o fachadas. Un empalme y los accesos a los lugares siguen siendo ilustrativos y requieren revisión local. Ver [corrección de recorridos](../docs/UNITY_RECORRIDOS_CALLES.md).
 
 En **Minas de Sal → Revisar acceso** se puede inspeccionar la línea de llegada de cerca. El último tramo rodea las pozas por roca seca y tiene una comprobación específica para evitar el agua. El empalme junto al museo, el cruce del río y la entrada real siguen pendientes de confirmación local.
 
@@ -24,7 +24,7 @@ Las minas cuentan con una superficie rocosa irregular y varias pozas modeladas a
 
 La cámara permite explorar con arrastre del botón izquierdo y zoom con la rueda. Pulsa una etiqueta del mapa o un nombre en la lista para abrir la ficha de Plaza central, Museo Yuyay, Confites o Minas de Sal. **Acercar este lugar** centra la cámara y **Vista general** recupera el encuadre inicial. La ficha muestra el contexto del lugar y la estimación del tramo de llegada de la ruta de ejemplo; no representa horarios ni tarifas. Ver [controles de exploración](../docs/UNITY_EXPLORACION.md).
 
-Escena inicial abierta y probada desde Unity Hub con la licencia Personal del usuario. El 24 de noviembre de 2026 se renovó su presentación: edificios diferenciados, plaza con pavimento geométrico, terrazas de sal, vegetación, farallones, visitante, etiquetas legibles y panel de progreso. Usa la copia JSON de la ruta de C++: Parque → Museo → Confites → Minas, 550 m y 16 min aproximados. Ya se exportó a Web. En la página integrada recibe la ruta vigente del planificador; la muestra se conserva al abrir la exportación de forma independiente.
+Escena inicial abierta y probada desde Unity Hub con la licencia Personal del usuario. Se renovó su presentación: edificios diferenciados, plaza con pavimento geométrico, terrazas de sal, vegetación, farallones, visitante, etiquetas legibles y panel de progreso. Usa la copia JSON de la ruta de C++: Parque → Museo → Confites → Minas, 550 m y 16 min aproximados. Ya se exportó a Web. En la página integrada recibe la ruta vigente del planificador; la muestra se conserva al abrir la exportación de forma independiente.
 
 Al abrir el editor o la exportación independiente se usa la muestra JSON local. Dentro de la página, Unity recibe el resultado vigente del planificador C++ sin modificar los lugares ni caminos guardados.
 
@@ -77,7 +77,7 @@ Las distancias de las líneas y posiciones son esquemáticas. El movimiento util
 
 No se incorporará una vista Unity incompleta a la interfaz principal. El circuito inicial solo representa los cuatro lugares con conexiones aceptadas.
 
-## Corrección del arranque (24 de noviembre)
+## Corrección del arranque
 
 El script de preparación espera únicamente la salida del editor y no la de sus servicios auxiliares. Se comprobó la sintaxis de PowerShell y que el fallo de licencia termina con un mensaje claro, sin quedarse esperando. La prueba por lotes no reconocía la licencia, pero la apertura manual desde Unity Hub sí permitió compilar y ejecutar el proyecto; no interpretar aquel resultado como ausencia de una licencia Personal.
 

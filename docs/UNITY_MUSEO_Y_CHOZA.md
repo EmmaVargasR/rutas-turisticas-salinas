@@ -1,6 +1,6 @@
 # Museo Salinas Yuyay y choza de elaboración de sal
 
-> Actualización del 28 de noviembre: para despejar las calles se compactó y retiró el conjunto, se orientó la entrada al norte y se ajustó su cámara. La choza sigue a la izquierda al mirar de frente. Los detalles de distribución y las capturas anteriores de este documento corresponden a la etapa previa. Ver [recorridos por las calles](UNITY_RECORRIDOS_CALLES.md).
+> Actualización: para despejar las calles se compactó y retiró el conjunto, se orientó la entrada al norte y se ajustó su cámara. La choza sigue a la izquierda al mirar de frente. Los detalles de distribución y las capturas anteriores de este documento corresponden a la etapa previa. Ver [recorridos por las calles](UNITY_RECORRIDOS_CALLES.md).
 
 Interpretación de las tres fotografías aportadas por la usuaria. La usuaria confirmó que la choza queda a la izquierda mirando de frente a la entrada principal del museo.
 
@@ -25,7 +25,7 @@ Se reservó el espacio del modelo para evitar que se dibujen encima las cubierta
 
 En Play, seleccionar **Museo Yuyay** y pulsar **Acercar este lugar**. La vista cercana oculta la etiqueta central y la línea global del recorrido. La rueda permite acercar y el arrastre desplaza la cámara. **Vista general** recupera el mapa completo.
 
-## Verificación final: 28 de noviembre de 2026
+## Verificación final
 
 Se ejecutó la escena en Unity 6000.6.4f1. Se revisaron la selección del museo, el acercamiento con la rueda y las vistas inclinada y superior. Se ajustaron el tamaño de los rótulos, la altura de la choza y el ángulo de cámara para ver la fachada. El techo de paja queda cerrado en su parte superior y no se superpone con la galería izquierda.
 
